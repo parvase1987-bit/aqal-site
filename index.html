@@ -800,13 +800,19 @@ setTimeout(() => document.querySelectorAll(".hero, .hero .settle").forEach((el) 
   const vids = [...document.querySelectorAll(".phone video")], seen = new Map();
   const need = (v) => (v.closest(".hero") ? 0.25 : 0.5); // the opening phone is tall and starts low on short phones
   const play = (v) => { if (!v.src) v.src = v.dataset.src; vids.forEach((o) => { if (o !== v) o.pause(); }); v.play().catch(() => {}); };
-  const io = new IntersectionObserver((es) => {
-    es.forEach((e) => seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
-    const ok = vids.filter((v) => (seen.get(v) || 0) >= need(v));
+  // the opening phone waits for the first scroll, so its first lesson page can be read (owner 2026-11-28)
+  let started = false;
+  const decide = () => {
+    const ok = vids.filter((v) => (seen.get(v) || 0) >= need(v) && (started || !v.closest(".hero")));
     if (!ok.length) { vids.forEach((v) => v.pause()); return; }
     const best = ok.reduce((x, y) => ((seen.get(y) || 0) > (seen.get(x) || 0) ? y : x));
     if (best.paused) play(best);
+  };
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
+    decide();
   }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+  addEventListener("scroll", () => { if (!started) { started = true; decide(); } }, { passive: true });
   vids.forEach((v) => io.observe(v));
 })();
 
