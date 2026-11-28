@@ -400,6 +400,11 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 @media (max-width: 1099px) and (min-width: 720px) { .hero .stores, .get .stores { grid-template-columns: repeat(2, minmax(0, 180px)); } .hero .stores .badge-web, .get .stores .badge-web { grid-column: 1 / -1; width: calc(50% - 6px); } }
 @media (max-width: 899px) { .scene { --ph: clamp(520px, calc(100svh - 64px), 700px); } .head { font-size: clamp(36px, 5.6vw, 54px); } }
 
+/* no clean cuts (owner 28 Nov): a part with .arc starts with a soft curve that rises over the part above */
+.arc { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); }
+.arc:not(.scene) { padding-top: 96px; }
+.scene.arc > .wrap { padding-top: 110px; }
+.scene:not(.hero) > .wrap { padding-bottom: 64px; }
 /* ── phones: copy, then the phone, then the detail line ── */
 @media (max-width: 719px) {
   .scene { --pw: min(84vw, 340px); --ph: calc(var(--pw) * 844 / 390); view-timeline: none; }
@@ -413,7 +418,13 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   .arc { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); }
   .scene.arc > .wrap { padding-top: 96px; }
   .scene:not(.hero) > .wrap { padding-bottom: 56px; } /* room under each phone, so the next part's curve never covers its buttons */
-  .scene.arc .stage { height: var(--ph); } /* the whole phone sits inside its own part */
+  .scene.arc:not(.ov) .stage { height: var(--ph); } /* a phone that doesn't overlap sits fully inside its part */
+  /* overlap (owner's alternating rule): the phone reaches over the edge into the next part; "under" makes room for it */
+  .scene.ov { z-index: 3; overflow-x: clip; overflow-y: visible; }
+  .scene.ov .star { width: min(120vw, calc(var(--ph) * .86 - 110px)); }
+  .scene.under { z-index: 1; } .scene.under > .wrap { padding-top: calc(48px + var(--ph) * .14 + 14px); }
+  .scene.mid .copy, .scene.mid .detail, .scene.mid .mark { text-align: center; justify-content: center; margin-left: auto; margin-right: auto; }
+  .scene.mid .detail { max-width: 36ch; }
   .journey.arc { background: var(--bg); padding-top: calc(clamp(72px, 9vw, 120px) + 48px); }
   .days li { min-width: 0; flex: 1; font-size: 13px; } .days li b { width: 40px; height: 40px; font-size: 16px; } .days li + li::before { top: 20px; }
   .stage { justify-self: center; width: 100%; }
@@ -490,7 +501,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 2 · Why it matters -->
-<section class="why" id="s2" data-name="Why it matters" data-petal="2">
+<section class="why arc" id="s2" data-name="Why it matters" data-petal="2">
   <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
   <div class="wrap">
     <div class="top settle">
@@ -516,13 +527,12 @@ footer nav a { font-weight: 700; padding: 6px 0; }
         <p class="mean">"Allah created the heavens and the earth in truth." Al-'Ankabut 29:44</p>
       </div>
     </div>
-    <div class="legend"><span class="i">Ism <small>(noun)</small></span><span class="f">Fi'l <small>(verb)</small></span><span class="h">Harf <small>(small linking word)</small></span></div>
     <p class="caption">You start to see how an Ayah is built: which word is the doer, which is the action, and why the endings change.</p>
   </div>
 </section>
 
 <!-- 3 · One small step -->
-<section class="scene s-green flip" id="s3" data-name="Daily" data-petal="3">
+<section class="scene s-green flip arc mid" id="s3" data-name="Daily" data-petal="3">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -538,7 +548,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 4 · Practise -->
-<section class="scene s-orange arc" id="s4" data-name="Practise" data-petal="4">
+<section class="scene s-orange arc ov" id="s4" data-name="Practise" data-petal="4">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -554,7 +564,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 5 · Words -->
-<section class="scene s-blue centre arc" id="s5" data-name="Words" data-petal="5">
+<section class="scene s-blue centre under" id="s5" data-name="Words" data-petal="5">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -571,7 +581,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 6 · Recite -->
-<section class="scene s-purple arc" id="s6" data-name="Recite" data-petal="6">
+<section class="scene s-purple arc ov" id="s6" data-name="Recite" data-petal="6">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -587,7 +597,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 7 · Beauty -->
-<section class="scene s-green flip arc" id="s7" data-name="Beauty" data-petal="7">
+<section class="scene s-green flip under" id="s7" data-name="Beauty" data-petal="7">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -620,7 +630,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 8 · Get Aqal -->
-<section class="get" id="get" data-name="Get Aqal" data-petal="8">
+<section class="get arc" id="get" data-name="Get Aqal" data-petal="8">
   <div class="wrap get-grid">
     <div class="get-text settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -641,7 +651,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 
 
 <!-- 10 · Plans -->
-<section class="calm plans" id="plans" data-name="Plans">
+<section class="calm plans arc" id="plans" data-name="Plans">
   <div class="wrap">
     <div class="settle"><p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p><h2>Plans</h2><p class="intro">Lessons 1 to 7 are free, with no card needed. Premium opens every lesson after that.</p></div>
     <div class="tiers">
@@ -655,7 +665,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 11 · Sources -->
-<section class="calm sources" id="sources" data-name="Sources">
+<section class="calm sources arc" id="sources" data-name="Sources">
   <div class="wrap settle">
     <h2>Sources you can check</h2>
     <ul>
@@ -668,7 +678,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 12 · Questions -->
-<section class="calm faq" id="faq" data-name="Questions">
+<section class="calm faq arc" id="faq" data-name="Questions">
   <div class="wrap">
     <h2>Questions</h2>
     <div class="qs">
@@ -686,7 +696,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 
 </main>
 
-<section class="closing" id="end" data-name="Get Aqal">
+<section class="closing arc" id="end" data-name="Get Aqal">
   <div class="wrap settle">
     <p class="end-brand"><img class="end-icon" src="img/icon.png" alt="" width="72" height="72">Aqal</p>
     <h2>Understand what you recite</h2>
@@ -801,13 +811,19 @@ setTimeout(() => document.querySelectorAll(".hero, .hero .settle").forEach((el) 
   const vids = [...document.querySelectorAll(".phone video")], seen = new Map();
   const need = (v) => (v.closest(".hero") ? 0.25 : 0.5); // the opening phone is tall and starts low on short phones
   const play = (v) => { if (!v.src) v.src = v.dataset.src; vids.forEach((o) => { if (o !== v) o.pause(); }); v.play().catch(() => {}); };
-  const io = new IntersectionObserver((es) => {
-    es.forEach((e) => seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
-    const ok = vids.filter((v) => (seen.get(v) || 0) >= need(v));
+  // the opening phone waits for the first scroll, so its first lesson page can be read (owner 2026-11-28)
+  let started = false;
+  const decide = () => {
+    const ok = vids.filter((v) => (seen.get(v) || 0) >= need(v) && (started || !v.closest(".hero")));
     if (!ok.length) { vids.forEach((v) => v.pause()); return; }
     const best = ok.reduce((x, y) => ((seen.get(y) || 0) > (seen.get(x) || 0) ? y : x));
     if (best.paused) play(best);
+  };
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
+    decide();
   }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+  addEventListener("scroll", () => { if (!started) { started = true; decide(); } }, { passive: true });
   vids.forEach((v) => io.observe(v));
 })();
 
