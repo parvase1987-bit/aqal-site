@@ -306,7 +306,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .sources p { color: var(--muted); max-width: 62ch; }
 .faq .qs { margin-top: 24px; max-width: 820px; }
 .faq details { border-top: 1px solid var(--line); }
-.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 0; } /* owner 28 Nov: no line under the last question */
 .faq summary { cursor: pointer; padding: 18px 0; font-weight: 700; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; font: 800 22px var(--display); color: var(--brand); line-height: 1; }
@@ -400,6 +400,17 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 @media (max-width: 1099px) and (min-width: 720px) { .hero .stores, .get .stores { grid-template-columns: repeat(2, minmax(0, 180px)); } .hero .stores .badge-web, .get .stores .badge-web { grid-column: 1 / -1; width: calc(50% - 6px); } }
 @media (max-width: 899px) { .scene { --ph: clamp(520px, calc(100svh - 64px), 700px); } .head { font-size: clamp(36px, 5.6vw, 54px); } }
 
+/* no clean cuts (owner 28 Nov): a part with .arc starts with a soft curve that rises over the part above */
+.arc { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); }
+.arc:not(.scene) { padding-top: 64px; }
+.scene.arc > .wrap { padding-top: 56px; }
+.scene:not(.hero) > .wrap { padding-bottom: 64px; }
+/* the Beauty part fades into the "What you'll learn" part below (owner 28 Nov: no curve, no wasted space) */
+
+/* the opening melts into the dark part below: a colour blend, no edge; the text keeps clear of it (owner 28 Nov) */
+@media (max-width: 719px) { #learn { padding-top: 110px; } } /* room for the Beauty phone that overlaps into this part (owner 28 Nov) */
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 72px; pointer-events: none; z-index: 3; background: linear-gradient(to bottom, rgba(11, 127, 98, 0), #090D20); }
+.hero > .wrap { padding-bottom: 72px; }
 /* ── phones: copy, then the phone, then the detail line ── */
 @media (max-width: 719px) {
   .scene { --pw: min(84vw, 340px); --ph: calc(var(--pw) * 844 / 390); view-timeline: none; }
@@ -412,8 +423,15 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   /* the edges between parts (owner 28 Nov): no straight cut through a phone. "arc": the part starts with a soft curve that rises over the phone above it (no overlaps: they crowded the phone buttons) */
   .arc { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); }
   .scene.arc > .wrap { padding-top: 96px; }
-  .scene:not(.hero) > .wrap { padding-bottom: 56px; } /* room under each phone, so the next part's curve never covers its buttons */
-  .scene.arc .stage { height: var(--ph); } /* the whole phone sits inside its own part */
+  .scene:not(.hero) > .wrap { padding-bottom: 56px; } /* room under each phone: the next part's curve never covers it */ /* room under each phone, so the next part's curve never covers its buttons */
+  .scene.arc:not(.ov) .stage { height: var(--ph); } /* a phone that doesn't overlap sits fully inside its part */
+  /* overlap (owner's alternating rule): the phone reaches over the edge into the next part; "under" makes room for it */
+  .scene.ov { z-index: 3; overflow-x: clip; overflow-y: visible; }
+  .scene.ov .star { width: min(120vw, calc(var(--ph) * .86 - 110px)); }
+  .scene.lead { z-index: 4; } /* the Daily phone sits over the Practise curve (overlap, owner 28 Nov) */
+  .scene.under { z-index: 1; } .scene.under > .wrap { padding-top: calc(var(--ph) * .14 + 4px); }
+  .scene.mid .copy, .scene.mid .detail, .scene.mid .mark { text-align: center; justify-content: center; margin-left: auto; margin-right: auto; }
+  .scene.mid .detail { max-width: 36ch; }
   .journey.arc { background: var(--bg); padding-top: calc(clamp(72px, 9vw, 120px) + 48px); }
   .days li { min-width: 0; flex: 1; font-size: 13px; } .days li b { width: 40px; height: 40px; font-size: 16px; } .days li + li::before { top: 20px; }
   .stage { justify-self: center; width: 100%; }
@@ -431,7 +449,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   .hero .brand { order: 1; } .hero .head { order: 2; } .hero .small { order: 3; }
   .hero .stage { order: 4; height: var(--ph); margin-top: 26px; }
   .hero .stores { order: 5; margin-top: 34px; gap: 10px; }
-  .hero .free-line { order: 7; margin: 10px 0 48px; font-size: 14px; font-weight: 400; }
+  .hero .free-line { order: 7; margin: 10px 0 96px; font-size: 14px; font-weight: 400; }
   .twice { grid-template-columns: 1fr; }
   .get-grid { grid-template-columns: 1fr; grid-template-areas: "text" "fam" "act"; }
   .get-act { margin-top: 0; }
@@ -516,13 +534,12 @@ footer nav a { font-weight: 700; padding: 6px 0; }
         <p class="mean">"Allah created the heavens and the earth in truth." Al-'Ankabut 29:44</p>
       </div>
     </div>
-    <div class="legend"><span class="i">Ism <small>(noun)</small></span><span class="f">Fi'l <small>(verb)</small></span><span class="h">Harf <small>(small linking word)</small></span></div>
     <p class="caption">You start to see how an Ayah is built: which word is the doer, which is the action, and why the endings change.</p>
   </div>
 </section>
 
 <!-- 3 · One small step -->
-<section class="scene s-green flip" id="s3" data-name="Daily" data-petal="3">
+<section class="scene s-green flip arc ov mid lead" id="s3" data-name="Daily" data-petal="3">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -538,7 +555,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 4 · Practise -->
-<section class="scene s-orange arc" id="s4" data-name="Practise" data-petal="4">
+<section class="scene s-orange arc ov" id="s4" data-name="Practise" data-petal="4">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -554,7 +571,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 5 · Words -->
-<section class="scene s-blue centre arc" id="s5" data-name="Words" data-petal="5">
+<section class="scene s-blue centre under" id="s5" data-name="Words" data-petal="5">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -571,7 +588,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 6 · Recite -->
-<section class="scene s-purple arc" id="s6" data-name="Recite" data-petal="6">
+<section class="scene s-purple arc ov" id="s6" data-name="Recite" data-petal="6">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -587,7 +604,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 7 · Beauty -->
-<section class="scene s-green flip arc" id="s7" data-name="Beauty" data-petal="7">
+<section class="scene s-green flip under ov" id="s7" data-name="Beauty" data-petal="7">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -602,7 +619,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- What you'll learn (owner 2026-11-28, approved): the journey from bonus lesson 1.1.9 -->
-<section class="journey arc" id="learn" data-name="What you'll learn">
+<section class="journey" id="learn" data-name="What you'll learn">
   <div class="wrap jgrid">
     <div class="settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -655,7 +672,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 11 · Sources -->
-<section class="calm sources" id="sources" data-name="Sources">
+<section class="calm sources arc" id="sources" data-name="Sources">
   <div class="wrap settle">
     <h2>Sources you can check</h2>
     <ul>
@@ -668,7 +685,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 12 · Questions -->
-<section class="calm faq" id="faq" data-name="Questions">
+<section class="calm faq arc" id="faq" data-name="Questions">
   <div class="wrap">
     <h2>Questions</h2>
     <div class="qs">
@@ -763,7 +780,8 @@ once(".family, .tiers");
   lit.style.strokeDasharray = L + " " + L; box.classList.add("grow");
   let ticking = false, done = false;
   const upd = () => { ticking = false; const b = box.getBoundingClientRect(), h = innerHeight;
-    const k = Math.min(1, Math.max(0, (h - b.top) / (h * 0.5 + Math.min(b.height, h * 0.45)))), p = Math.min(1, k / 0.92);
+    // starts when the picture's top is 20% up from the bottom of the screen, and is full while the top is still on screen
+    const k = Math.min(1, Math.max(0, (h * 0.8 - b.top) / (h * 0.55))), p = Math.min(1, k / 0.92);
     const was = done; done = done ? k >= 0.85 : k >= 0.92;
     if (done && !was && (b.bottom <= 0 || b.top >= h)) box.classList.add("still"); else if (!done) box.classList.remove("still");
     lit.style.strokeDashoffset = String(L * (1 - p)); lit.style.visibility = p > 0 ? "" : "hidden";
@@ -800,13 +818,19 @@ setTimeout(() => document.querySelectorAll(".hero, .hero .settle").forEach((el) 
   const vids = [...document.querySelectorAll(".phone video")], seen = new Map();
   const need = (v) => (v.closest(".hero") ? 0.25 : 0.5); // the opening phone is tall and starts low on short phones
   const play = (v) => { if (!v.src) v.src = v.dataset.src; vids.forEach((o) => { if (o !== v) o.pause(); }); v.play().catch(() => {}); };
-  const io = new IntersectionObserver((es) => {
-    es.forEach((e) => seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
-    const ok = vids.filter((v) => (seen.get(v) || 0) >= need(v));
+  // the opening phone waits for the first scroll, so its first lesson page can be read (owner 2026-11-28)
+  let started = false;
+  const decide = () => {
+    const ok = vids.filter((v) => (seen.get(v) || 0) >= need(v) && (started || !v.closest(".hero")));
     if (!ok.length) { vids.forEach((v) => v.pause()); return; }
     const best = ok.reduce((x, y) => ((seen.get(y) || 0) > (seen.get(x) || 0) ? y : x));
     if (best.paused) play(best);
+  };
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
+    decide();
   }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+  addEventListener("scroll", () => { if (!started) { started = true; decide(); } }, { passive: true });
   vids.forEach((v) => io.observe(v));
 })();
 
