@@ -409,14 +409,12 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   .scene .detail { margin-top: 14px; }
   .stage, .centre .stage { margin-top: 30px; height: calc(var(--ph) * .86); }
   .hero .stage { height: calc(var(--ph) * .9); }
-  /* the edges between parts (owner 28 Nov): no straight cut through a phone. "arc": the part starts with a soft curve that
-     rises over the phone above it; "ov": its phone reaches over the edge into the next part ("under" makes room for it) */
+  /* the edges between parts (owner 28 Nov): no straight cut through a phone. "arc": the part starts with a soft curve that rises over the phone above it (no overlaps: they crowded the phone buttons) */
   .arc { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); }
   .scene.arc > .wrap { padding-top: 96px; }
+  .scene:not(.hero) > .wrap { padding-bottom: 56px; } /* room under each phone, so the next part's curve never covers its buttons */
+  .scene.arc .stage { height: var(--ph); } /* the whole phone sits inside its own part */
   .journey.arc { background: var(--bg); padding-top: calc(clamp(72px, 9vw, 120px) + 48px); }
-  .scene.ov { z-index: 3; overflow-x: clip; overflow-y: visible; }
-  .scene.ov .star { width: min(120vw, calc(var(--ph) * .86 - 110px)); } /* the star stays inside its own part */
-  .scene.under { z-index: 1; } .scene.under > .wrap { padding-top: calc(48px + var(--ph) * .14 + 14px); }
   .days li { min-width: 0; flex: 1; font-size: 13px; } .days li b { width: 40px; height: 40px; font-size: 16px; } .days li + li::before { top: 20px; }
   .stage { justify-self: center; width: 100%; }
   .lift, .flip .lift { left: 50%; right: auto; translate: -50% 0; }
@@ -540,7 +538,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 4 · Practise -->
-<section class="scene s-orange arc ov" id="s4" data-name="Practise" data-petal="4">
+<section class="scene s-orange arc" id="s4" data-name="Practise" data-petal="4">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -556,7 +554,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 5 · Words -->
-<section class="scene s-blue centre under" id="s5" data-name="Words" data-petal="5">
+<section class="scene s-blue centre arc" id="s5" data-name="Words" data-petal="5">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -573,7 +571,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 6 · Recite -->
-<section class="scene s-purple arc ov" id="s6" data-name="Recite" data-petal="6">
+<section class="scene s-purple arc" id="s6" data-name="Recite" data-petal="6">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
@@ -589,7 +587,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 7 · Beauty -->
-<section class="scene s-green flip under" id="s7" data-name="Beauty" data-petal="7">
+<section class="scene s-green flip arc" id="s7" data-name="Beauty" data-petal="7">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
