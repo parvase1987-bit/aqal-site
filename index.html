@@ -247,7 +247,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* the journey, drawn (owner pick B, 28 Nov): same layout and colours as the lesson picture, so the road can grow */
 .jpic { --panel: #FFFFFF; --arch: #F4EFE1; --ground: #ECE4D2; --star: #DCCFAA; --road: #E7DEC6; --lit: #CDBE95; --leg: #6EC4A8; --top: #0D7F5F; --face: #6EC4A8; --gold: #DB9A1C; --dim: #D9D2BF; }
 .jpic svg { display: block; width: 100%; height: auto; border-radius: 22px; background: var(--panel); }
-.jpic .ms .ring { fill: var(--c); } .jpic .ms text { font: 800 34px var(--display); fill: var(--c); text-anchor: middle; }
+.jpic .ms .ring { fill: var(--c); } .jpic .ms text { font: 800 38px var(--display); fill: var(--c); text-anchor: middle; }
 .jpic .glow { opacity: 1; }
 :root[data-theme="dark"] .journey { --nahw: #4CD0DF; --sarf: #A9B6D3; --bala: #D4CF5A; }
 :root[data-theme="dark"] .jpic { --panel: #141936; --arch: #1C2246; --ground: #232A52; --star: #34407A; --road: #2B3360; --lit: #4A568F; --leg: #1F8A68; --top: #1F9A70; --face: #2A9C77; --gold: #F4A640; --dim: #3A4373; }
@@ -337,7 +337,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   /* the journey: the road grows as you scroll; each milestone lights up when the road reaches it, the stand when it ends */
   .jpic.grow .ms .ring { fill: var(--dim); transition: fill .35s ease; } .jpic.grow .ms.on .ring { fill: var(--c); }
   .jpic.grow .ms .dot { transform-box: fill-box; transform-origin: center; } .jpic.grow .ms.on .dot { animation: ms-pop .55s cubic-bezier(.3, 1.7, .5, 1); }
-  .jpic.grow .ms text { opacity: .3; transition: opacity .4s ease; } .jpic.grow .ms.on text { opacity: 1; }
+  .jpic.grow .ms text { opacity: .45; transition: opacity .4s ease; } .jpic.grow .ms.on text { opacity: 1; }
   .jpic.grow .stand { transform-box: fill-box; transform-origin: 50% 100%; } .jpic.grow .stand.on { animation: stand-up .7s cubic-bezier(.3, 1.6, .5, 1); }
   .jpic.grow .glow { opacity: 0; transition: opacity .6s ease; } .jpic.grow .glow.on { opacity: 1; }
   .jpic.grow .topstar { transform-box: fill-box; transform-origin: center; } .jpic.grow .topstar.on { animation: twinkle 1.2s ease-in-out; }
