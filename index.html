@@ -763,7 +763,8 @@ once(".family, .tiers");
   lit.style.strokeDasharray = L + " " + L; box.classList.add("grow");
   let ticking = false, done = false;
   const upd = () => { ticking = false; const b = box.getBoundingClientRect(), h = innerHeight;
-    const k = Math.min(1, Math.max(0, (h - b.top) / (h * 0.5 + Math.min(b.height, h * 0.45)))), p = Math.min(1, k / 0.92);
+    // starts when the picture's top is 20% up from the bottom of the screen, and is full while the top is still on screen
+    const k = Math.min(1, Math.max(0, (h * 0.8 - b.top) / (h * 0.55))), p = Math.min(1, k / 0.92);
     const was = done; done = done ? k >= 0.85 : k >= 0.92;
     if (done && !was && (b.bottom <= 0 || b.top >= h)) box.classList.add("still"); else if (!done) box.classList.remove("still");
     lit.style.strokeDashoffset = String(L * (1 - p)); lit.style.visibility = p > 0 ? "" : "hidden";
