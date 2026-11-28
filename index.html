@@ -104,13 +104,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 .badge-web svg { width: 24px; height: 24px; width: 16cqw; height: 16cqw; flex: none; }
 .badge-web span { display: grid; gap: 3px; gap: 1.5cqw; margin-left: 8px; margin-left: 5cqw; font-size: 19px; font-size: 14cqw; line-height: 1; white-space: nowrap; }
 .m-only { display: none; }
-.web-line { margin: 14px 0 0; font-size: 16px; }
 .badge-web small { font: 400 10px/1 var(--body); font-size: 6.8cqw; letter-spacing: .01em; }
 .web-link { font-weight: 700; text-underline-offset: 4px; }
 
 /* ── the scenes ── */
 .scene { --ph: clamp(560px, calc(100svh - 100px), 820px); --pw: calc(var(--ph) * 390 / 844);
-  position: relative; overflow: clip; isolation: isolate; color: #FFFFFF; view-timeline: --scene block; }
+  position: relative; overflow-x: hidden; overflow: clip; isolation: isolate; color: #FFFFFF; view-timeline: --scene block; }
 .scene > .wrap { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; min-height: min(100svh, 1000px); padding-block: 32px;
   grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". stage" "copy stage" "detail stage" ". stage"; }
 .scene.flip > .wrap { grid-template-areas: "stage ." "stage copy" "stage detail" "stage ."; }
@@ -127,7 +126,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 .small .gold { position: relative; display: inline-block; padding: 3px 12px 4px 10px; color: var(--gold-ink); isolation: isolate; }
 .small .gold::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 10px; background: var(--gold); }
 .detail { margin: 18px 0 0; max-width: 40ch; font-size: 18px; line-height: 1.55; }
-.fine { margin: 18px 0 0; max-width: 46ch; font-size: 15px; }
 .free-line { margin: 14px 0 0; font-size: 16px; font-weight: 700; }
 .brand { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; font: 800 24px var(--display); letter-spacing: -0.01em; }
 .brand img { width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 2px 0 rgba(0, 0, 0, .18); }
@@ -135,8 +133,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 .mark { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font: 800 17px var(--display); letter-spacing: -0.01em; opacity: .92; }
 .mark img { width: 26px; height: 26px; border-radius: 7px; flex: none; }
 .centre .mark, .why .mark { justify-content: center; }
-.end-brand { display: grid; justify-items: center; gap: 8px; margin: 0 0 18px; font: 800 30px var(--display); letter-spacing: -0.01em; }
-.end-icon { display: block; margin: 0; width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .35); }
+.end-brand { display: grid; justify-items: center; gap: 10px; margin: 0 0 20px; font: 800 42px var(--display); letter-spacing: -0.01em; }
+.end-icon { display: block; margin: 0; width: 104px; height: 104px; border-radius: 26px; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .35); }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* the icon is green like the green bands: a thin white ring keeps its edge visible on every colour (owner 2026-11-28) */
 .brand img, .mark img, .end-icon { box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 4px 12px -4px rgba(0, 0, 0, .35); }
@@ -184,7 +182,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .days li + li::before { content: ""; position: absolute; top: 24px; right: 50%; width: 100%; height: 3px; background: rgba(255, 255, 255, .45); }
 
 /* scene 2: why it matters */
-.why { position: relative; overflow: clip; isolation: isolate; background: var(--night); color: #EDEFFA; view-timeline: --why block; }
+.why { position: relative; overflow-x: hidden; overflow: clip; isolation: isolate; background: var(--night); color: #EDEFFA; view-timeline: --why block; }
 /* the same star as behind every phone, large and faint behind the two Ayah cards (owner 2026-11-28: align with the other scenes) */
 .why .star { position: absolute; z-index: -1; width: min(900px, 110vw); left: 50%; top: 62%; translate: -50% -50%; right: auto; }
 .why .star path { fill: #FFFFFF; opacity: .05; }
@@ -196,9 +194,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .why .mid { margin: 0; max-width: 52ch; font: 700 clamp(19px, 1.9vw, 25px)/1.45 var(--body); color: #C9CEE6; text-wrap: balance; }
 .why .mid em { font-style: normal; color: var(--gold); }
 .why .twice { text-align: left; }
-.legend { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; margin: 20px 0 0; font-weight: 700; font-size: 16px; }
-.legend small { font-size: 15px; font-weight: 400; color: #C9CEE6; }
-.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: currentColor; margin-right: 8px; }
 .why .caption { margin: 14px auto 0; color: #A3ABD0; font-size: 17px; max-width: 60ch; }
 .twice { margin-top: clamp(44px, 6vw, 64px); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .ay { border-radius: 22px; padding: 26px 24px 24px; background: #121834; border: 1px solid #283059; min-width: 0; color: #EDEFFA; }
@@ -264,7 +259,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 /* Get Aqal, look A (owner 2026-11-28): one picture of the app on iPad and phone, the two store badges, the browser */
 /* a warm sand band (owner 2026-11-28): black devices stand out on it in light and dark mode */
-.get { background: #F3EBDD; color: #111633; padding-block: clamp(72px, 9vw, 120px); overflow: clip; }
+.get { background: #F3EBDD; color: #111633; padding-block: clamp(72px, 9vw, 120px); overflow-x: hidden; overflow: clip; }
 .get-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "text fam" "act fam"; grid-template-rows: auto 1fr; gap: 0 48px; align-items: start; }
 .get-text { grid-area: text; } .get-act { grid-area: act; margin-top: 30px; } .family { grid-area: fam; }
 .get h2 { font-size: clamp(30px, 3.8vw, 46px); line-height: 1.1; }
@@ -285,9 +280,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .family .fph::after { content: ""; position: absolute; top: 3.4%; left: 50%; width: 30%; height: 3.3%; border-radius: 99px; background: #0A0A0C; transform: translateX(-50%); }
 .calm h2 { font-size: clamp(30px, 3.8vw, 46px); line-height: 1.1; }
 .calm .intro { color: var(--muted); max-width: 62ch; margin: 14px 0 0; font-size: 18px; }
-.stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 18px; }
-.stats > span { font-weight: 700; color: var(--fg); }
-.stats > span i { font-style: normal; font-weight: 400; color: var(--muted); margin-left: 6px; }
 .tiers { margin-top: 30px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .tier { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
 .tier.pop-tier { border: 2px solid var(--brand); }
@@ -347,8 +339,8 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   .js .tiers.in .tier:nth-child(2) { animation-delay: .24s; } .js .tiers.in .tier:nth-child(3) { animation-delay: .38s; } .js .tiers.in .tier:nth-child(4) { animation-delay: .52s; }
   @keyframes deal { from { opacity: 0; transform: translateY(26px) scale(.9); } to { opacity: 1; transform: none; } }
   /* the Aqal icon pops in: the big one in the last band with a little turn, the small ones on each part lighter */
-  .js .settle .end-icon, .js .settle .mark img { opacity: 0; }
-  .js .settle.in .end-icon { animation: pop-big .7s .1s cubic-bezier(.3, 1.7, .5, 1) both; }
+  .js .closing .end-icon, .js .settle .mark img { opacity: 0; }
+  .js .closing .settle.in .end-icon { animation: pop-big .7s .25s cubic-bezier(.3, 1.7, .5, 1) both; }
   .js .settle.in .mark img { animation: pop-small .5s .1s cubic-bezier(.3, 1.6, .5, 1) both; }
   @keyframes pop-big { from { opacity: 0; transform: scale(.5) rotate(-10deg); } to { opacity: 1; transform: none; } }
   @keyframes pop-small { from { opacity: 0; transform: scale(.75); } to { opacity: 1; transform: none; } }
@@ -400,16 +392,17 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 @media (max-width: 1099px) and (min-width: 720px) { .hero .stores, .get .stores { grid-template-columns: repeat(2, minmax(0, 180px)); } .hero .stores .badge-web, .get .stores .badge-web { grid-column: 1 / -1; width: calc(50% - 6px); } }
 @media (max-width: 899px) { .scene { --ph: clamp(520px, calc(100svh - 64px), 700px); } .head { font-size: clamp(36px, 5.6vw, 54px); } }
 
+@media print { .js .settle > *, .js .phone, .js .ay, .js .tier, .js .family .tab, .js .family .fph, .js .end-icon, .js .mark img { opacity: 1 !important; animation: none !important; transition: none !important; } .js .settle .pill::before, .js .settle .gold::before { clip-path: none !important; } }
 /* no clean cuts (owner 28 Nov): a part with .arc starts with a soft curve that rises over the part above */
+@media (min-width: 720px) { .scene.under { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); } .scene.under:not(.centre) > .wrap { padding-top: 56px; } }
 .arc { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); }
 .arc:not(.scene) { padding-top: 64px; }
 .scene.arc > .wrap { padding-top: 56px; }
 .scene:not(.hero) > .wrap { padding-bottom: 64px; }
-/* the Beauty part fades into the "What you'll learn" part below (owner 28 Nov: no curve, no wasted space) */
 
 /* the opening melts into the dark part below: a colour blend, no edge; the text keeps clear of it (owner 28 Nov) */
 @media (max-width: 719px) { #learn { padding-top: 110px; } } /* room for the Beauty phone that overlaps into this part (owner 28 Nov) */
-.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 72px; pointer-events: none; z-index: 3; background: linear-gradient(to bottom, rgba(11, 127, 98, 0), #090D20); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 72px; pointer-events: none; z-index: 3; background: linear-gradient(to bottom, rgba(11, 127, 98, 0), var(--night)); }
 .hero > .wrap { padding-bottom: 72px; }
 /* ── phones: copy, then the phone, then the detail line ── */
 @media (max-width: 719px) {
@@ -423,16 +416,15 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   /* the edges between parts (owner 28 Nov): no straight cut through a phone. "arc": the part starts with a soft curve that rises over the phone above it (no overlaps: they crowded the phone buttons) */
   .arc { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); }
   .scene.arc > .wrap { padding-top: 96px; }
-  .scene:not(.hero) > .wrap { padding-bottom: 56px; } /* room under each phone: the next part's curve never covers it */ /* room under each phone, so the next part's curve never covers its buttons */
-  .scene.arc:not(.ov) .stage { height: var(--ph); } /* a phone that doesn't overlap sits fully inside its part */
+  .scene:not(.hero) > .wrap { padding-bottom: 56px; } /* room under each phone, so the next part's curve never covers its buttons */
+  .scene:not(.ov):not(.hero) .stage { height: var(--ph); } /* a phone that doesn't overlap sits fully inside its part */
   /* overlap (owner's alternating rule): the phone reaches over the edge into the next part; "under" makes room for it */
-  .scene.ov { z-index: 3; overflow-x: clip; overflow-y: visible; }
+  .scene.ov { z-index: 3; overflow-x: visible; overflow-x: clip; overflow-y: visible; } /* iOS 15 (no clip): visible, never a scroll box inside the part */
   .scene.ov .star { width: min(120vw, calc(var(--ph) * .86 - 110px)); }
   .scene.lead { z-index: 4; } /* the Daily phone sits over the Practise curve (overlap, owner 28 Nov) */
   .scene.under { z-index: 1; } .scene.under > .wrap { padding-top: calc(var(--ph) * .14 + 4px); }
   .scene.mid .copy, .scene.mid .detail, .scene.mid .mark { text-align: center; justify-content: center; margin-left: auto; margin-right: auto; }
   .scene.mid .detail { max-width: 36ch; }
-  .journey.arc { background: var(--bg); padding-top: calc(clamp(72px, 9vw, 120px) + 48px); }
   .days li { min-width: 0; flex: 1; font-size: 13px; } .days li b { width: 40px; height: 40px; font-size: 16px; } .days li + li::before { top: 20px; }
   .stage { justify-self: center; width: 100%; }
   .lift, .flip .lift { left: 50%; right: auto; translate: -50% 0; }
@@ -672,7 +664,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 11 · Sources -->
-<section class="calm sources arc" id="sources" data-name="Sources">
+<section class="calm sources" id="sources" data-name="Sources">
   <div class="wrap settle">
     <h2>Sources you can check</h2>
     <ul>
@@ -685,7 +677,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 </section>
 
 <!-- 12 · Questions -->
-<section class="calm faq arc" id="faq" data-name="Questions">
+<section class="calm faq" id="faq" data-name="Questions">
   <div class="wrap">
     <h2>Questions</h2>
     <div class="qs">
@@ -705,7 +697,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 
 <section class="closing" id="end" data-name="Get Aqal">
   <div class="wrap settle">
-    <p class="end-brand"><img class="end-icon" src="img/icon.png" alt="" width="72" height="72">Aqal</p>
+    <p class="end-brand"><img class="end-icon" src="img/icon.png" alt="" width="104" height="104">Aqal</p>
     <h2>Understand what you recite</h2>
     <div class="stores">
         <a class="badge-link" href="https://play.google.com/store/apps/details?id=academy.aqal.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhome%26utm_campaign%3Dend"><img src="img/badge-google-play.png" alt="Get it on Google Play" width="564" height="168"></a>
@@ -755,7 +747,8 @@ const watchShow = (rec) => {
 };
 let showTimer = 0;
 addEventListener("resize", () => { clearTimeout(showTimer); showTimer = setTimeout(() => shows.forEach(watchShow), 200); });
-once(".settle, .hero, #twice, .get");
+setTimeout(() => document.querySelectorAll(".hero, .hero .settle").forEach((el) => el.classList.add("in")), 60); // first: nothing below can keep the opening hidden
+once(".settle, .hero, #twice");
 once(".phone");
 once(".family, .tiers");
 // the opening phone swings as you scroll past it: --sw goes 0 (page top) to 1 (opening scrolled away)
@@ -763,7 +756,7 @@ once(".family, .tiers");
   const hero = document.querySelector(".hero"), lift = hero && hero.querySelector(".lift");
   if (!lift || reduce) return;
   let ticking = false;
-  const upd = () => { ticking = false; const p = Math.min(1, Math.max(0, scrollY / Math.max(1, hero.offsetHeight))); lift.style.setProperty("--sw", p.toFixed(3)); };
+  let last = ""; const upd = () => { ticking = false; const v = Math.min(1, Math.max(0, scrollY / Math.max(1, hero.offsetHeight))).toFixed(3); if (v === last) return; last = v; lift.style.setProperty("--sw", v); };
   const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
   upd();
@@ -779,7 +772,7 @@ once(".family, .tiers");
     for (let i = 0; i <= 200; i++) { const q = lit.getPointAtLength(L * i / 200), dd = (q.x - x) ** 2 + (q.y - y) ** 2; if (dd < d) { d = dd; best = i / 200; } } return best; });
   lit.style.strokeDasharray = L + " " + L; box.classList.add("grow");
   let ticking = false, done = false;
-  const upd = () => { ticking = false; const b = box.getBoundingClientRect(), h = innerHeight;
+  const upd = () => { ticking = false; const b = box.getBoundingClientRect(), h = innerHeight; const side = b.top > h ? "below" : b.bottom < 0 ? "above" : "on"; if (side !== "on" && lit.dataset.k === side) return; lit.dataset.k = side; // off screen: drawn once for that side, then nothing to redraw
     // starts when the picture's top is 20% up from the bottom of the screen, and is full while the top is still on screen
     const k = Math.min(1, Math.max(0, (h * 0.8 - b.top) / (h * 0.55))), p = Math.min(1, k / 0.92);
     const was = done; done = done ? k >= 0.85 : k >= 0.92;
@@ -791,7 +784,6 @@ once(".family, .tiers");
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
   upd();
 })();
-setTimeout(() => document.querySelectorAll(".hero, .hero .settle").forEach((el) => el.classList.add("in")), 60);
 
 
 // ── scene 2: the Reader goes round the words, right to left, while the card is on screen (owner 2026-11-28) ──
