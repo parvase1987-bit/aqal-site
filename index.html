@@ -340,7 +340,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   @keyframes deal { from { opacity: 0; transform: translateY(26px) scale(.9); } to { opacity: 1; transform: none; } }
   /* the Aqal icon pops in: the big one in the last band with a little turn, the small ones on each part lighter */
   .js .closing .end-icon, .js .settle .mark img { opacity: 0; }
-  .js .closing.in .end-icon { animation: pop-big .7s .1s cubic-bezier(.3, 1.7, .5, 1) both; }
+  .js .closing .settle.in .end-icon { animation: pop-big .7s .25s cubic-bezier(.3, 1.7, .5, 1) both; }
   .js .settle.in .mark img { animation: pop-small .5s .1s cubic-bezier(.3, 1.6, .5, 1) both; }
   @keyframes pop-big { from { opacity: 0; transform: scale(.5) rotate(-10deg); } to { opacity: 1; transform: none; } }
   @keyframes pop-small { from { opacity: 0; transform: scale(.75); } to { opacity: 1; transform: none; } }
@@ -392,7 +392,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 @media (max-width: 1099px) and (min-width: 720px) { .hero .stores, .get .stores { grid-template-columns: repeat(2, minmax(0, 180px)); } .hero .stores .badge-web, .get .stores .badge-web { grid-column: 1 / -1; width: calc(50% - 6px); } }
 @media (max-width: 899px) { .scene { --ph: clamp(520px, calc(100svh - 64px), 700px); } .head { font-size: clamp(36px, 5.6vw, 54px); } }
 
-@media print { .js .settle > *, .js .phone, .js .ay, .js .tier, .js .family .tab, .js .family .fph, .js .end-icon, .js .mark img { opacity: 1 !important; animation: none !important; transition: none !important; } }
+@media print { .js .settle > *, .js .phone, .js .ay, .js .tier, .js .family .tab, .js .family .fph, .js .end-icon, .js .mark img { opacity: 1 !important; animation: none !important; transition: none !important; } .js .settle .pill::before, .js .settle .gold::before { clip-path: none !important; } }
 /* no clean cuts (owner 28 Nov): a part with .arc starts with a soft curve that rises over the part above */
 @media (min-width: 720px) { .scene.under { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); } .scene.under:not(.centre) > .wrap { padding-top: 56px; } }
 .arc { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); }
@@ -748,7 +748,7 @@ const watchShow = (rec) => {
 let showTimer = 0;
 addEventListener("resize", () => { clearTimeout(showTimer); showTimer = setTimeout(() => shows.forEach(watchShow), 200); });
 setTimeout(() => document.querySelectorAll(".hero, .hero .settle").forEach((el) => el.classList.add("in")), 60); // first: nothing below can keep the opening hidden
-once(".settle, .hero, #twice, .closing");
+once(".settle, .hero, #twice");
 once(".phone");
 once(".family, .tiers");
 // the opening phone swings as you scroll past it: --sw goes 0 (page top) to 1 (opening scrolled away)
