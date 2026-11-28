@@ -356,7 +356,8 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   .js .settle > * { opacity: 0; transition: opacity .45s var(--ease-out); }
   .js .settle.in > * { opacity: 1; }
   .js .settle.in > :nth-child(2) { transition-delay: .12s; } .js .settle.in > :nth-child(3) { transition-delay: .24s; }
-  .js .settle.in > :nth-child(4) { transition-delay: .36s; } .js .settle.in > :nth-child(5) { transition-delay: .48s; }
+  .js .settle.in > :nth-child(4) { transition-delay: .36s; } .js .settle.in > :nth-child(5) { transition-delay: .48s; } .js .settle.in > :nth-child(6) { transition-delay: .6s; }
+  .js .settle > .jpic { opacity: 1; transition: none; } /* the journey picture shows at once: its road does the moving */
   /* the pill draws itself in, left to right; its words fade, never move */
   .js .settle .pill::before, .js .settle .gold::before { clip-path: inset(0 100% 0 0 round .3em); transition: clip-path .5s var(--ease-card) .2s; }
   .js .settle.in .pill::before, .js .settle.in .gold::before { clip-path: inset(0 0 0 0 round .3em); }
@@ -414,6 +415,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   .scene.arc > .wrap { padding-top: 96px; }
   .journey.arc { background: var(--bg); padding-top: calc(clamp(72px, 9vw, 120px) + 48px); }
   .scene.ov { z-index: 3; overflow-x: clip; overflow-y: visible; }
+  .scene.ov .star { width: min(120vw, calc(var(--ph) * .86 - 110px)); } /* the star stays inside its own part */
   .scene.under { z-index: 1; } .scene.under > .wrap { padding-top: calc(48px + var(--ph) * .14 + 14px); }
   .days li { min-width: 0; flex: 1; font-size: 13px; } .days li b { width: 40px; height: 40px; font-size: 16px; } .days li + li::before { top: 20px; }
   .stage { justify-self: center; width: 100%; }
