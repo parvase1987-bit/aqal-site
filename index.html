@@ -74,7 +74,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
   box-shadow: 0 10px 30px -10px rgba(9, 13, 32, .45), 0 0 0 1px var(--line); white-space: nowrap; }
 .js .fnav { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s; }
 .js .fnav.on { opacity: 1; visibility: visible; }
-.js .fnav.on.away, .js .fnav.by-stores { opacity: 0; visibility: hidden; }
+.js .fnav.on.away .btn, .js .fnav.by-stores .btn { visibility: hidden; } /* keeps its place, so the arrows never move */ /* owner 29 Nov round 4: only Get Aqal steps aside near store buttons; the arrows stay */
 .fnav .where { font-weight: 700; font-size: 15px; min-width: 9.5em; }
 .fnav .btn { min-height: 40px; padding: 0 16px; font-size: 15px; box-shadow: none; }
 .rosette { width: 34px; height: 34px; display: block; overflow: visible; }
@@ -494,7 +494,8 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 .pbar { visibility: hidden; position: absolute; left: 30%; right: 30%; bottom: .45%; height: 4px; border-radius: 99px; background: rgba(128, 136, 170, .38); overflow: hidden; z-index: 3; }
 .pbar.on { visibility: visible; }
 .playme:focus-visible { outline-color: #FFFFFF; }
-.phone video:focus-visible { outline: 0; box-shadow: none; border-radius: 0; } /* focus moves here after Play; the phone itself shows it */
+.phone video:focus-visible { outline: 0; box-shadow: none; border-radius: 0; } /* focus moves here after Play; the phone itself shows it: */
+.phone:has(video:focus-visible) { outline: 3px solid var(--gold); outline-offset: 4px; }
 .pbar b { display: block; height: 100%; width: 0; background: #14A57F; border-radius: 99px; }
 .playme { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 4; font: 800 18px var(--body); padding: 14px 22px; border-radius: 99px; border: 0; background: #0B7F62; color: #FFFFFF; box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .5); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .pbar { display: none; } }
@@ -506,6 +507,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 .go { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 0; background: transparent; color: var(--fg); cursor: pointer; flex: none; }
 .go svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .go.off { visibility: hidden; }
+.go { display: none; } .js .go { display: inline-grid; }
 .fnav { gap: 6px; }
 /* B8: the floating button is a full 44 px tall */
 .fnav .btn { min-height: 44px; }
@@ -513,7 +515,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 @media (min-width: 720px) { .fnav { left: auto; right: max(20px, env(safe-area-inset-right, 0px)); transform: none; } .fnav .where { min-width: 0; } }
 @media (max-width: 719px) {
   .fnav .ros-wrap { display: none; } /* room for the arrows on a phone */
-  .fnav .where { max-width: 8.5em; overflow: hidden; text-overflow: ellipsis; }
+  .fnav .where { width: 8.5em; text-align: center; overflow: hidden; text-overflow: ellipsis; }
   .fnav { padding-left: 4px; }
 }
 /* A8: the three store buttons the same height (Google's artwork is a little wider), in one row that wraps */
@@ -522,6 +524,8 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 .stores .badge-web, .hero .stores .badge-web, .get .stores .badge-web { width: calc(var(--bh) * 3); height: var(--bh); aspect-ratio: auto; grid-column: auto; justify-self: auto; }
 .closing .stores { justify-content: center; }
 @media (max-width: 719px) { .stores { --bh: clamp(40px, 12.4vw, 50px); gap: 10px; } }
+@media (min-width: 720px) and (max-width: 839px) { .stores { --bh: 44px; } }
+@media (min-width: 720px) { [data-name] { scroll-margin-top: 72px; } }
 /* A9: the plain Ayah sits in the middle of its card, not at the top of an empty box */
 .twice .ay:not(.on) { display: flex; flex-direction: column; }
 .twice .ay:not(.on) .plain { margin-block: auto; padding-top: 14px; }
@@ -940,10 +944,15 @@ once(".family, .tiers, .srcw, .qs");
   // Play button, and plays only when asked (a tap on the playing phone pauses it again)
   const saveData = !!(navigator.connection && navigator.connection.saveData);
   if (reduce || saveData) {
-    vids.forEach((v) => { const b = btn(v); if (!b) return; b.hidden = false;
-      b.addEventListener("click", () => { if (!v.src) v.src = v.dataset.src; vids.forEach((o) => { if (o !== v) { o.pause(); const ob = btn(o); if (ob) ob.hidden = false; } });
-        v.play().then(() => { b.hidden = true; }).catch(() => {}); });
-      v.addEventListener("click", () => { if (!v.paused) { v.pause(); b.hidden = false; b.focus({ preventScroll: true }); } }); });
+    vids.forEach((v) => { const b = btn(v); if (!b) return; b.hidden = false; v.tabIndex = 0;
+      const start = () => { if (!v.src) v.src = v.dataset.src; const had = document.activeElement === b;
+        vids.forEach((o) => { if (o !== v && !o.paused) { o.pause(); const ob = btn(o); if (ob) ob.hidden = false; } });
+        v.play().then(() => { if (v.paused) return; b.hidden = true; if (had) v.focus({ preventScroll: true }); }).catch(() => {}); };
+      const stop = () => { v.pause(); b.hidden = false; if (document.activeElement === v) b.focus({ preventScroll: true }); };
+      const toggle = () => (v.paused ? start() : stop());
+      b.addEventListener("click", start);
+      v.addEventListener("click", toggle);
+      v.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }); });
     return;
   }
   // B2 (owner 29 Nov): a tap (or Enter) on a playing phone pauses it and shows Play; scrolling never restarts it
@@ -954,7 +963,7 @@ once(".family, .tiers, .srcw, .qs");
     v.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }); });
   // battery saver or a browser setting can refuse autoplay: then, and only then, the phone offers a Play button (owner 29 Nov)
   const play = (v) => { if (!v.src) v.src = v.dataset.src; vids.forEach((o) => { if (o !== v) o.pause(); });
-    v.play().then(() => { const b = btn(v); if (b) { if (document.activeElement === b) v.focus({ preventScroll: true }); b.hidden = true; } }).catch((e) => { const b = btn(v); if (b && e && e.name === "NotAllowedError") b.hidden = false; }); };
+    v.play().then(() => { if (v.paused) return; const b = btn(v); if (b) { if (document.activeElement === b) v.focus({ preventScroll: true }); b.hidden = true; } }).catch((e) => { const b = btn(v); if (b && e && e.name === "NotAllowedError") b.hidden = false; }); };
   vids.forEach((v) => { const b = btn(v); if (b) b.addEventListener("click", () => { mine.delete(v); seen.set(v, 1); play(v); }); });
   // on phones the opening phone waits for the first scroll, so its first lesson page can be read (owner 2026-11-28)
   let started = false;
@@ -1010,14 +1019,17 @@ if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", setOn); setOn()
 // partway down it; the arrows hide at the first and last part and say where they lead
 (function () {
   const parts = [...document.querySelectorAll("[data-name]")], gos = [...document.querySelectorAll(".go")];
-  const at = () => { if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) return parts.length - 1; const line = innerHeight * 0.35; let k = 0; parts.forEach((p, i) => { if (p.getBoundingClientRect().top <= line) k = i; }); return k; };
-  const target = (d) => { const k = at(); if (d < 0 && parts[k].getBoundingClientRect().top < -40) return k; return Math.min(parts.length - 1, Math.max(0, k + d)); };
-  gos.forEach((g) => g.addEventListener("click", () => { const t = parts[target(Number(g.dataset.go))];
-    t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }));
+  // where each part starts, measured from the place a jump lands (its scroll margin below the screen top)
+  const tops = () => parts.map((p) => p.getBoundingClientRect().top - (parseFloat(getComputedStyle(p).scrollMarginTop) || 0));
+  const target = (d) => { const t = tops();
+    if (d > 0) { if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) return -1; return t.findIndex((y) => y > 40); }
+    for (let i = t.length - 1; i >= 0; i--) if (t[i] < -40) return i; return -1; };
+  gos.forEach((g) => g.addEventListener("click", () => { const k = target(Number(g.dataset.go)); if (k < 0) return;
+    parts[k].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }));
   let ticking = false;
   const upd = () => { ticking = false;
-    gos.forEach((g) => { const d = Number(g.dataset.go), k = at(), t = target(d), off = t === k && !(d < 0 && parts[k].getBoundingClientRect().top < -40);
-      g.classList.toggle("off", off); g.setAttribute("aria-label", (d > 0 ? "Next part: " : "Previous part: ") + parts[t].dataset.name); }); };
+    gos.forEach((g) => { const d = Number(g.dataset.go), k = target(d);
+      g.classList.toggle("off", k < 0); g.setAttribute("aria-label", k < 0 ? (d > 0 ? "Next part" : "Previous part") : (d > 0 ? "Next part: " : "Previous part: ") + parts[k].dataset.name); }); };
   const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); upd();
 })();
