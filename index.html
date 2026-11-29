@@ -74,7 +74,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
   box-shadow: 0 10px 30px -10px rgba(9, 13, 32, .45), 0 0 0 1px var(--line); white-space: nowrap; }
 .js .fnav { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s; }
 .js .fnav.on { opacity: 1; visibility: visible; }
-.js .fnav.on.away .btn, .js .fnav.by-stores .btn { visibility: hidden; } /* keeps its place, so the arrows never move */ /* owner 29 Nov round 4: only Get Aqal steps aside near store buttons; the arrows stay */
+.js .fnav.on.away .btn, .js .fnav.by-stores .btn { visibility: hidden; } .js .fnav.on.on-stores { opacity: 0; visibility: hidden; } /* keeps its place, so the arrows never move */ /* owner 29 Nov round 4: only Get Aqal steps aside near store buttons; the arrows stay */
 .fnav .where { font-weight: 700; font-size: 15px; min-width: 9.5em; }
 .fnav .btn { min-height: 40px; padding: 0 16px; font-size: 15px; box-shadow: none; }
 .rosette { width: 34px; height: 34px; display: block; overflow: visible; }
@@ -496,6 +496,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 .playme:focus-visible { outline-color: #FFFFFF; }
 .phone video:focus-visible { outline: 0; box-shadow: none; border-radius: 0; } /* focus moves here after Play; the phone itself shows it: */
 .phone:has(video:focus-visible) { outline: 3px solid var(--gold); outline-offset: 4px; }
+@supports not selector(:has(*)) { .phone video:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; } }
 .pbar b { display: block; height: 100%; width: 0; background: #14A57F; border-radius: 99px; }
 .playme { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 4; font: 800 18px var(--body); padding: 14px 22px; border-radius: 99px; border: 0; background: #0B7F62; color: #FFFFFF; box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .5); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .pbar { display: none; } }
@@ -512,10 +513,11 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 /* B8: the floating button is a full 44 px tall */
 .fnav .btn { min-height: 44px; }
 /* A7: on wide screens the floating bar sits top right, in the empty margin, never over a centred heading */
-@media (min-width: 720px) { .fnav { left: auto; right: max(20px, env(safe-area-inset-right, 0px)); transform: none; } .fnav .where { min-width: 0; } }
+@media (min-width: 720px) { .fnav { left: auto; right: max(20px, env(safe-area-inset-right, 0px)); transform: none; } .fnav .where { min-width: 0; width: 9.5em; text-align: center; overflow: hidden; text-overflow: ellipsis; } }
 @media (max-width: 719px) {
   .fnav .ros-wrap { display: none; } /* room for the arrows on a phone */
   .fnav .where { width: 8.5em; text-align: center; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 339px) { .fnav .where { width: 7.5em; } }
   .fnav { padding-left: 4px; }
 }
 /* A8: the three store buttons the same height (Google's artwork is a little wider), in one row that wraps */
@@ -1023,11 +1025,15 @@ if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", setOn); setOn()
   const tops = () => parts.map((p) => p.getBoundingClientRect().top - (parseFloat(getComputedStyle(p).scrollMarginTop) || 0));
   const target = (d) => { const t = tops();
     if (d > 0) { if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) return -1; return t.findIndex((y) => y > 40); }
-    for (let i = t.length - 1; i >= 0; i--) if (t[i] < -40) return i; return -1; };
+    if (scrollY < 4) return -1; for (let i = t.length - 1; i >= 0; i--) if (t[i] < -40) return i; return -1; };
   gos.forEach((g) => g.addEventListener("click", () => { const k = target(Number(g.dataset.go)); if (k < 0) return;
     parts[k].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }));
   let ticking = false;
+  const bar = document.getElementById("fnav"), rows = [...document.querySelectorAll(".stores")];
   const upd = () => { ticking = false;
+    const t = tops(); let cur = 0; t.forEach((y, i) => { if (y <= 41) cur = i; }); where.textContent = parts[cur].dataset.name;
+    // the bar steps aside while it would cover a row of store buttons (second look 29 Nov: phones, after a jump to Get Aqal)
+    const r = bar.getBoundingClientRect(); bar.classList.toggle("on-stores", rows.some((x) => { const q = x.getBoundingClientRect(); return q.bottom > r.top && q.top < r.bottom && q.right > r.left && q.left < r.right; }));
     gos.forEach((g) => { const d = Number(g.dataset.go), k = target(d);
       g.classList.toggle("off", k < 0); g.setAttribute("aria-label", k < 0 ? (d > 0 ? "Next part" : "Previous part") : (d > 0 ? "Next part: " : "Previous part: ") + parts[k].dataset.name); }); };
   const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
@@ -1055,7 +1061,6 @@ const fill = (n) => {
 };
 const obsName = hasIO && new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return;
-  where.textContent = e.target.dataset.name;
   fnav.classList.toggle("away", ["get", "plans", "end"].includes(e.target.id)); // never "Get Aqal" twice, never over the store buttons
   const p = Number(e.target.dataset.petal || 0);
   if (p > reached) { reached = p; fill(p); }
