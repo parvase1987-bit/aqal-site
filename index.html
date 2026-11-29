@@ -493,6 +493,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 .pbar { visibility: hidden; position: absolute; left: 30%; right: 30%; bottom: .45%; height: 4px; border-radius: 99px; background: rgba(128, 136, 170, .38); overflow: hidden; z-index: 3; }
 .pbar.on { visibility: visible; }
 .playme:focus-visible { outline-color: #FFFFFF; }
+.phone video:focus-visible { outline: 0; box-shadow: none; border-radius: 0; } /* focus moves here after Play; the phone itself shows it */
 .pbar b { display: block; height: 100%; width: 0; background: #14A57F; border-radius: 99px; }
 .playme { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 4; font: 800 18px var(--body); padding: 14px 22px; border-radius: 99px; border: 0; background: #0B7F62; color: #FFFFFF; box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .5); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .pbar { display: none; } }
