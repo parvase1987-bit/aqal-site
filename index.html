@@ -21,8 +21,9 @@
 <meta name="twitter:image" content="https://aqal.academy/img/share-2.png" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Aqal Academy","alternateName":["Aqal","aqal.academy"],"url":"https://aqal.academy/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Aqal Academy","alternateName":"Aqal","url":"https://aqal.academy/","logo":"https://aqal.academy/img/icon.png","email":"aqal.app.academy@gmail.com","sameAs":["https://www.instagram.com/aqal.academy/","https://www.facebook.com/aqal.academy/","https://www.youtube.com/@aqal.academy","https://www.tiktok.com/@aqal_academy"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Aqal","alternateName":"Aqal Academy","url":"https://aqal.academy/","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS","description":"Quranic Arabic grammar in 5-minute lessons, word meanings with spaced review, and every Ayah word by word.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Lessons 1 to 7 free; Premium for the rest"}}</script>
-<link rel="preload" href="fonts/BricolageGrotesque_800ExtraBold.ttf" as="font" type="font/ttf" crossorigin />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Aqal","alternateName":"Aqal Academy","url":"https://aqal.academy/","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS","description":"Quranic Arabic grammar in 5-minute lessons, word meanings with spaced review, and each lesson's Ayah word by word.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Lessons 1 to 7 free; Premium for the rest"}}</script>
+<link rel="preload" href="fonts/BricolageGrotesque_800ExtraBold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="img/loop-learn.jpg" as="image" fetchpriority="high" />
 <!-- aqal.academy home page, redesigned 2026-11 from the store pictures. Built by quran-app
      docs/review-2026-11-27/site/make-prod.cjs from the approved mock-up: change the mock-up, then run it again.
      App Store links carry the provider id (pt=) and a campaign (ct=): see quran-app docs/link-tags.md. -->
@@ -31,10 +32,10 @@
 /* Layout (v2, after the impeccable review): seven colour scenes from the store pictures. Copy on one side; on the other
    a big phone sized by the screen's height, pushed to the outer edge, the star turning behind it and a "pop" card cut
    from the real app in front of it. Then a calm part (Get Aqal, learn, plans, sources, questions) and a closing scene. */
-@font-face { font-family: "Bricolage"; src: url(fonts/BricolageGrotesque_800ExtraBold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url(fonts/Figtree_400Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url(fonts/Figtree_700Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Amiri"; src: url(fonts/Amiri_700Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Bricolage"; src: url(fonts/BricolageGrotesque_800ExtraBold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(fonts/Figtree_400Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(fonts/Figtree_700Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Amiri"; src: url(fonts/Amiri_700Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   --bg: #F3F5FB; --surface: #FFFFFF; --line: #D7DDEE; --fg: #111633; --muted: #4F5778;
   --brand: #0B7F62; --brand-soft: #DAF1E9; --brand-deep: #075C47; --brand-ink: #FFFFFF;
@@ -73,7 +74,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
   box-shadow: 0 10px 30px -10px rgba(9, 13, 32, .45), 0 0 0 1px var(--line); white-space: nowrap; }
 .js .fnav { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s; }
 .js .fnav.on { opacity: 1; visibility: visible; }
-.js .fnav.on.away, .js .fnav.by-stores { opacity: 0; visibility: hidden; }
+.js .fnav.on.away .btn, .js .fnav.by-stores .btn { visibility: hidden; } .js .fnav.on.on-stores { opacity: 0; visibility: hidden; } /* keeps its place, so the arrows never move */ /* owner 29 Nov round 4: only Get Aqal steps aside near store buttons; the arrows stay */
 .fnav .where { font-weight: 700; font-size: 15px; min-width: 9.5em; }
 .fnav .btn { min-height: 40px; padding: 0 16px; font-size: 15px; box-shadow: none; }
 .rosette { width: 34px; height: 34px; display: block; overflow: visible; }
@@ -493,16 +494,100 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 .pbar { visibility: hidden; position: absolute; left: 30%; right: 30%; bottom: .45%; height: 4px; border-radius: 99px; background: rgba(128, 136, 170, .38); overflow: hidden; z-index: 3; }
 .pbar.on { visibility: visible; }
 .playme:focus-visible { outline-color: #FFFFFF; }
-.phone video:focus-visible { outline: 0; box-shadow: none; border-radius: 0; } /* focus moves here after Play; the phone itself shows it */
+.phone video:focus-visible { outline: 0; box-shadow: none; border-radius: 0; } /* focus moves here after Play; the phone itself shows it: */
+.phone:has(video:focus-visible) { outline: 3px solid var(--gold); outline-offset: 4px; }
+@supports not selector(:has(*)) { .phone video:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; } }
 .pbar b { display: block; height: 100%; width: 0; background: #14A57F; border-radius: 99px; }
 .playme { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 4; font: 800 18px var(--body); padding: 14px 22px; border-radius: 99px; border: 0; background: #0B7F62; color: #FFFFFF; box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .5); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .pbar { display: none; } }
+
+/* ── round 4 (owner's picks on the 29 Nov design review) ── */
+/* B5: the gold words on green, a lighter gold so they read (3.2:1 on the brand green) */
+.head .xl { color: #FFC766; }
+/* F1: next / previous part: two arrows inside the floating bar (owner picked A, 29 Nov) */
+.go { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 0; background: transparent; color: var(--fg); cursor: pointer; flex: none; }
+.go svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.go.off { visibility: hidden; }
+.go { display: none; } .js .go { display: inline-grid; }
+.fnav { gap: 6px; }
+/* B8: the floating button is a full 44 px tall */
+.fnav .btn { min-height: 44px; }
+/* A7: on wide screens the floating bar sits top right, in the empty margin, never over a centred heading */
+@media (min-width: 720px) { .fnav { left: auto; right: max(20px, env(safe-area-inset-right, 0px)); transform: none; } .fnav .where { min-width: 0; width: 9.5em; text-align: center; overflow: hidden; text-overflow: ellipsis; } }
+@media (max-width: 719px) {
+  .fnav .ros-wrap { display: none; } /* room for the arrows on a phone */
+  .fnav .where { width: 8.5em; text-align: center; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 339px) { .fnav .where { width: 7.5em; } }
+  .fnav { padding-left: 4px; }
+}
+/* A8: the three store buttons the same height (Google's artwork is a little wider), in one row that wraps */
+.stores { --bh: 52px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.badge-link img { width: auto; height: var(--bh); }
+.stores .badge-web, .hero .stores .badge-web, .get .stores .badge-web { width: calc(var(--bh) * 3); height: var(--bh); aspect-ratio: auto; grid-column: auto; justify-self: auto; }
+.closing .stores { justify-content: center; }
+@media (max-width: 719px) { .stores { --bh: clamp(40px, 12.4vw, 50px); gap: 10px; } }
+@media (min-width: 720px) and (max-width: 839px) { .stores { --bh: 44px; } }
+@media (min-width: 720px) { [data-name] { scroll-margin-top: 72px; } }
+/* A9: the plain Ayah sits in the middle of its card, not at the top of an empty box */
+.twice .ay:not(.on) { display: flex; flex-direction: column; }
+.twice .ay:not(.on) .plain { margin-block: auto; padding-top: 14px; }
+/* A2: the devices part has a night version (it stayed cream in dark mode) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .get { background: #0F2A26; color: #EDEFFA; } :root:not([data-theme="light"]) .get .web-link { color: #8DE8C9; } }
+:root[data-theme="dark"] .get { background: #0F2A26; color: #EDEFFA; } :root[data-theme="dark"] .get .web-link { color: #8DE8C9; }
+/* A10: on laptops the devices picture is bigger and the part ends sooner */
+@media (min-width: 1100px) {
+  .get { padding-bottom: clamp(56px, 6vw, 80px); }
+  .family { height: 600px; }
+  .family .tab { width: 400px; }
+  .family .fph { width: 250px; right: calc(4% + 230px); top: 80px; }
+}
+/* A11: Plans, Sources and Questions centred like the parts above; the small print under the button, readable */
+.calm .settle { text-align: center; } .calm .mark { justify-content: center; } .calm .intro { margin-inline: auto; }
+.plans .after { flex-direction: column; text-align: center; }
+.plans .after p { font-size: 15px; line-height: 1.6; max-width: 60ch; }
+.srcw { max-width: 70ch; margin-inline: auto; }
+.faq .qs { margin-inline: auto; }
+/* B8: links in small text keep a 44 px tap area without moving the text */
+.plans .after p a, .faq details p a { display: inline-block; padding: 12px 4px; margin: -12px -4px; }
+/* A13 + B8: the footer in tidy rows, each link whole and 44 px tall */
+footer .flinks { display: flex; flex-wrap: wrap; gap: 0 20px; }
+footer a { display: inline-block; padding: 10px 0; white-space: nowrap; }
+footer nav { align-items: center; } footer nav span { padding: 10px 0; }
+footer nav a { padding: 10px 0; }
+/* B2: a phone pauses or plays again when tapped */
+.js .phone video { cursor: pointer; }
+.reader.tappable { cursor: pointer; position: relative; }
+.reader .hold { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; padding: 0; }
+.reader .hold:focus-visible { position: static; display: block; margin: 12px auto 0; width: auto; height: auto; clip-path: none; min-height: 36px; padding: 0 14px; border-radius: 99px; background: #0B7F62; color: #FFFFFF; font: 700 14px var(--body); }
+.reader .hold[aria-pressed="true"]:focus-visible { background: #8DE8C9; color: #06201A; } .reader.held { box-shadow: 0 0 0 2px #8DE8C9 inset; }
+/* B7: things you can click react to the mouse */
+@media (hover: hover) and (pointer: fine) {
+  .badge-link { transition: filter .15s ease, transform .15s ease; }
+  .badge-link:hover { outline: 2px solid #F4A640; outline-offset: 2px; }
+  .btn:hover { filter: brightness(1.08); }
+  .faq summary:hover { color: var(--brand); }
+  .go:hover { background: var(--brand-soft); }
+  footer a:hover, .web-link:hover, .sources .fix a:hover { text-decoration-thickness: 2px; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .badge-link:hover { transform: translateY(-2px); } }
+/* A3, A4, A12: iPad upright and small laptops. Wider margins, phones fully on screen, less empty colour, plans two by two */
+@media (min-width: 720px) and (max-width: 1099px) {
+  .wrap { padding-left: max(44px, env(safe-area-inset-left, 0px)); padding-right: max(44px, env(safe-area-inset-right, 0px)); }
+  .scene { --ph: clamp(480px, calc(100svh - 220px), 600px); }
+  .scene > .wrap { min-height: 0; padding-block: 56px 64px; }
+  .scene.arc > .wrap, .scene.under:not(.centre) > .wrap { padding-top: 88px; }
+  .lift { right: 24px; } .flip .lift { left: 24px; }
+  .hero .head { font-size: clamp(40px, 6vw, 60px); }
+  .tiers { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+}
 </style>
 </head>
 <body>
 <nav class="fnav" id="fnav" aria-label="Page">
   <span class="ros-wrap" id="ros"><svg class="rosette" id="rosette" viewBox="-20 -20 40 40" aria-hidden="true"></svg><i class="glow"></i></span>
+  <button type="button" class="go" data-go="-1" aria-label="Previous part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
   <span class="where" id="where">Learn</span>
+  <button type="button" class="go" data-go="1" aria-label="Next part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <a class="btn" href="#get">Get Aqal</a>
 </nav>
 
@@ -513,13 +598,13 @@ footer nav a { font-weight: 700; padding: 6px 0; }
     <div class="copy settle">
       <p class="brand"><img src="img/icon.png" alt="" width="40" height="40">Aqal</p>
       <h1 class="head"><span>Learn</span><span class="xl">Arabic</span><span class="xl">Grammar</span><span class="pill">for the Quran</span></h1>
-      <p class="small">Understand what you recite</p>
+      <p class="small">5-minute Duolingo-style lessons</p>
       <div class="stores" id="hero-stores">
         <a class="badge-link" href="https://play.google.com/store/apps/details?id=academy.aqal.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhome%26utm_campaign%3Dhero"><img src="img/badge-google-play.png" alt="Get it on Google Play" width="564" height="168"></a>
         <a class="badge-link" href="https://apps.apple.com/app/apple-store/id6825812428?pt=129655652&amp;ct=site-home-hero&amp;mt=8"><img src="img/badge-app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
         <a class="badge-link badge-web" href="/app/?utm_source=site&amp;utm_medium=home&amp;utm_campaign=hero"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/><path d="M2.8 12h18.4M12 2.8c2.9 3 2.9 15.4 0 18.4M12 2.8c-2.9 3-2.9 15.4 0 18.4" fill="none" stroke="#FFFFFF" stroke-width="1.8"/></svg><span><small>Start free in your</small>Browser</span></a>
       </div>
-      <p class="free-line">Lessons 1 to 7 are free. Lesson 1 needs no account.</p>
+      <p class="free-line">Lessons 1 to 7 are free. Lesson 1 needs no account; after that, a free account saves your progress.</p>
     </div>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
@@ -570,23 +655,23 @@ footer nav a { font-weight: 700; padding: 6px 0; }
     <p class="detail">Each lesson teaches one idea, then you use it on an Ayah from the Quran.</p>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-daily.mp4" poster="img/loop-daily.jpg" data-steps="daily" muted playsinline loop preload="none" aria-label="Lesson 1 complete, then Home opens its words to practise next"></video></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
+      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-daily.mp4" data-poster="img/loop-daily.jpg" data-steps="daily" muted playsinline loop preload="none" aria-label="Lesson 1 complete, then Home opens its words to practice next"></video><noscript><img src="img/loop-daily.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
     </div>
   </div>
 </section>
 
-<!-- 4 · Practise -->
-<section class="scene s-orange arc ov" id="s4" data-name="Practise" data-petal="4">
+<!-- 4 · Practice -->
+<section class="scene s-orange arc ov" id="s4" data-name="Practice" data-petal="4">
   <div class="wrap">
     <div class="copy settle">
       <p class="mark"><img src="img/icon.png" alt="" width="26" height="26">Aqal</p>
-      <h2 class="head"><span>Practise on</span><span class="pill">Quran Ayat</span></h2>
+      <h2 class="head"><span>Practice on</span><span class="pill">Quran Ayat</span></h2>
       <p class="small">Grammar questions in every lesson</p>
     </div>
     <p class="detail">Each lesson ends on an Ayah from the Quran. You tap its words, check your answer, and see the reason straight away.</p>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-practise.mp4" poster="img/loop-practise.jpg" data-steps="practise" muted playsinline loop preload="none" aria-label="Lesson 1's Ayah, Al-'Ankabut 29:44: the Fi'l is tapped and checked, then the reason"></video></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
+      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-practise.mp4" data-poster="img/loop-practise.jpg" data-steps="practise" muted playsinline loop preload="none" aria-label="Lesson 1's Ayah, Al-'Ankabut 29:44: the Fi'l is tapped and checked, then the reason"></video><noscript><img src="img/loop-practise.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
     </div>
   </div>
 </section>
@@ -603,7 +688,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
     <ol class="days" aria-hidden="true"><li><b>3</b>days</li><li><b>7</b>days</li><li><b>21</b>days</li><li><b>60</b>days</li><li><b>120</b>days</li></ol>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-words.mp4" poster="img/loop-words.jpg" data-steps="words" muted playsinline loop preload="none" aria-label="A word card turned to its meaning, then I know it, then the next word"></video></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
+      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-words.mp4" data-poster="img/loop-words.jpg" data-steps="words" muted playsinline loop preload="none" aria-label="A word card turned to its meaning, then I know it, then the next word"></video><noscript><img src="img/loop-words.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
     </div>
   </div>
 </section>
@@ -619,7 +704,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
     <p class="detail">A certificate for every module and level you pass, every rank you reach and your word and Ayah milestones, with your name on it.</p>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-cert.mp4" poster="img/loop-cert.jpg" data-steps="cert" muted playsinline loop preload="none" aria-label="A certificate arrives: its gold frame draws itself, the lines appear, and the learner's name writes in"></video></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
+      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-cert.mp4" data-poster="img/loop-cert.jpg" data-steps="cert" muted playsinline loop preload="none" aria-label="A certificate arrives: its gold frame draws itself, the lines appear, and the learner's name writes in"></video><noscript><img src="img/loop-cert.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
     </div>
   </div>
 </section>
@@ -715,10 +800,10 @@ footer nav a { font-weight: 700; padding: 6px 0; }
       <details><summary>Do I need to know Arabic already?</summary><p>You need to read Arabic script, as you do when you recite. Not confident in your reading yet? Switch on English reading, and Arabic words show how they are said in English letters (for example, <i>kitaabun</i>). Aqal starts from there: no grammar, vocabulary or Arabic speaking needed.</p></details>
       <details><summary>Who is Aqal for?</summary><p>Teens and adults who can read Arabic script, as you do when you recite. If your reading is still slow, English reading helps you follow every word.</p></details>
       <details><summary>Does Aqal teach the alphabet or tajweed?</summary><p>No. Aqal teaches the grammar and the words of the Quran, so you understand what you recite.</p></details>
-      <details><summary>How long is a lesson?</summary><p>About 5 minutes. After a lesson come its words to practise and its Ayah.</p></details>
-      <details><summary>What is free?</summary><p>Lessons 1 to 7, the bonus lessons that open along the way, and practice of every word and Ayah you have unlocked. Lesson 1 needs no account.</p></details>
+      <details><summary>How long is a lesson?</summary><p>About 5 minutes. After a lesson come its words to practice and its Ayah.</p></details>
+      <details><summary>What is free?</summary><p>Lessons 1 to 7, the bonus lessons that open along the way, and practice of every word and Ayah you have unlocked. Lesson 1 needs no account; after that, a free account saves your progress.</p></details>
       <details><summary>Which devices does it work on?</summary><p>Android phones and tablets, iPhone, iPad, and any web browser at aqal.academy/app. One account and one Premium cover all of them.</p></details>
-      <details><summary>How do I cancel or get a refund?</summary><p>Cancel any time. Within 14 days of a payment on the web or Google Play, you get your money back in full. On iPhone and iPad, Apple decides refunds.</p></details>
+      <details><summary>How do I cancel or get a refund?</summary><p>In the app: Aqal Premium → Cancel subscription. You can cancel any time. Within 14 days of a payment on the web or Google Play, you get your money back in full. On iPhone and iPad, Apple decides refunds. <a href="refund/">Refund policy</a></p></details>
       <details><summary>Where does the Quran text come from?</summary><p>The Tanzil Project, unchanged. Meanings come from Saheeh International, and each word's grammar from the Quranic Arabic Corpus.</p></details>
     </div>
   </div>
@@ -735,14 +820,14 @@ footer nav a { font-weight: 700; padding: 6px 0; }
         <a class="badge-link" href="https://apps.apple.com/app/apple-store/id6825812428?pt=129655652&amp;ct=site-home-end&amp;mt=8"><img src="img/badge-app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
         <a class="badge-link badge-web" href="/app/?utm_source=site&amp;utm_medium=home&amp;utm_campaign=end"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/><path d="M2.8 12h18.4M12 2.8c2.9 3 2.9 15.4 0 18.4M12 2.8c-2.9 3-2.9 15.4 0 18.4" fill="none" stroke="#FFFFFF" stroke-width="1.8"/></svg><span><small>Start free in your</small>Browser</span></a>
       </div>
-    <p class="free-line">Lessons 1 to 7 are free. Lesson 1 needs no account.</p>
+    <p class="free-line">Lessons 1 to 7 are free. Lesson 1 needs no account; after that, a free account saves your progress.</p>
   </div>
 </section>
 
 <div class="wrap">
   <footer>
     <span>Aqal Academy</span>
-    <span><a href="privacy/">Privacy policy</a> &nbsp; <a href="terms/">Terms of use</a> &nbsp; <a href="refund/">Refund policy</a> &nbsp; <a href="delete-account/">Delete your account</a></span>
+    <span class="flinks"><a href="privacy/">Privacy policy</a><a href="terms/">Terms of use</a><a href="refund/">Refund policy</a><a href="delete-account/">Delete your account</a></span>
     <span>Questions? <a href="mailto:aqal.app.academy@gmail.com">aqal.app.academy@gmail.com</a></span>
     <nav aria-label="Aqal Academy on social media"><span>Follow us:</span><a href="https://www.instagram.com/aqal.academy/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.facebook.com/aqal.academy/" rel="me noopener" target="_blank">Facebook</a><a href="https://www.youtube.com/@aqal.academy" rel="me noopener" target="_blank">YouTube</a><a href="https://www.tiktok.com/@aqal_academy" rel="me noopener" target="_blank">TikTok</a><a href="https://discord.gg/aW6V7PMSh" rel="me noopener" target="_blank">Discord</a></nav>
   </footer>
@@ -834,11 +919,15 @@ once(".family, .tiers, .srcw, .qs");
   const card = document.getElementById("reader"), big = document.getElementById("bigm");
   if (!card || reduce || !("IntersectionObserver" in window)) return;
   const wds = [...card.querySelectorAll(".wd")]; let i = 0, t = null;
-  let held = false;
+  let held = false, pinned = false;
+  // B2 (owner 29 Nov): a tap holds the word on screen, another tap lets it go on
+  // keyboard and screen readers get a real toggle button (Greptile, PR 33): it shows when focused and says if a word is held
+  const hold = document.createElement("button"); hold.type = "button"; hold.className = "hold"; hold.textContent = "Hold this word"; hold.setAttribute("aria-pressed", "false");
+  card.appendChild(hold); card.classList.add("tappable");
+  card.addEventListener("click", () => { pinned = !pinned; card.classList.toggle("held", pinned); hold.setAttribute("aria-pressed", String(pinned)); }); // a click on the button reaches here too
   card.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") held = true; });
   card.addEventListener("pointerleave", () => { held = false; });
-  card.addEventListener("focusin", () => { held = true; }); card.addEventListener("focusout", () => { held = false; });
-  const step = () => { if (held) return; wds.forEach((w, k) => w.classList.toggle("on", k === i)); big.style.opacity = 0;
+  const step = () => { if (held || pinned) return; wds.forEach((w, k) => w.classList.toggle("on", k === i)); big.style.opacity = 0;
     setTimeout(() => { const w = wds[i]; big.replaceChildren();
       const m = w.querySelector("small").textContent;
       for (const [cls, text] of [["tr", w.dataset.tr.toLowerCase() === m.toLowerCase() ? "" : w.dataset.tr], ["m", m], ["g " + w.dataset.c, w.dataset.g]]) { if (!text) continue; const e = document.createElement("span"); e.className = cls; e.textContent = text; big.appendChild(e); }
@@ -849,18 +938,46 @@ once(".family, .tiers, .srcw, .qs");
 // ── the phones: someone using the app, three screens, then again (owner 2026-11-28). Plays only while the phone is
 //    on screen, one at a time; nothing to press. With reduced motion the first screen stays still.
 (function () {
-  if (reduce || !("IntersectionObserver" in window)) return;
+  if (!("IntersectionObserver" in window)) { document.querySelectorAll("video[data-poster]").forEach((v) => { v.poster = v.dataset.poster; }); return; }
   const vids = [...document.querySelectorAll(".phone video")], seen = new Map();
   const need = (v) => (v.closest(".hero") ? 0.25 : 0.5); // the opening phone is tall and starts low on short phones
   const btn = (v) => v.closest(".phone").querySelector(".playme");
+  // B3 (owner 29 Nov): only the opening phone's still loads with the page; the others when they come near the screen
+  const near = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const v = e.target;
+    if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } near.unobserve(v); }), { rootMargin: "900px 0px" });
+  vids.forEach((v) => { if (v.dataset.poster) near.observe(v); });
+  // B10 + B6 (owner 29 Nov): with reduced motion or Data Saver nothing plays by itself; each phone shows its still and a
+  // Play button, and plays only when asked (a tap on the playing phone pauses it again)
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  if (reduce || saveData) {
+    vids.forEach((v) => { const b = btn(v); if (!b) return; b.hidden = false; v.tabIndex = 0;
+      const start = () => { if (!v.src) v.src = v.dataset.src; const had = document.activeElement === b;
+        vids.forEach((o) => { if (o !== v && !o.paused) { o.pause(); const ob = btn(o); if (ob) ob.hidden = false; } });
+        v.play().then(() => { if (v.paused) return; b.hidden = true; if (had) v.focus({ preventScroll: true }); }).catch(() => {}); };
+      const stop = () => { v.pause(); b.hidden = false; if (document.activeElement === v) b.focus({ preventScroll: true }); };
+      const toggle = () => (v.paused ? start() : stop());
+      b.addEventListener("click", start);
+      v.addEventListener("click", toggle);
+      v.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }); });
+    // a clip the visitor started pauses once it is scrolled off screen, and waits for Play again (Greptile, PR 33)
+    const off = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting || v.paused) return; v.pause(); const b = btn(v); if (b) b.hidden = false; }));
+    vids.forEach((v) => off.observe(v));
+    return;
+  }
+  // B2 (owner 29 Nov): a tap (or Enter) on a playing phone pauses it and shows Play; scrolling never restarts it
+  const mine = new Set();
+  vids.forEach((v) => { v.tabIndex = 0;
+    const toggle = () => { const b = btn(v); if (!v.paused) { mine.add(v); v.pause(); if (b) b.hidden = false; } else { mine.delete(v); seen.set(v, Math.max(seen.get(v) || 0, 1)); play(v); } };
+    v.addEventListener("click", toggle);
+    v.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }); });
   // battery saver or a browser setting can refuse autoplay: then, and only then, the phone offers a Play button (owner 29 Nov)
   const play = (v) => { if (!v.src) v.src = v.dataset.src; vids.forEach((o) => { if (o !== v) o.pause(); });
-    v.play().then(() => { const b = btn(v); if (b) { if (document.activeElement === b) { v.tabIndex = -1; v.focus({ preventScroll: true }); } b.hidden = true; } }).catch((e) => { const b = btn(v); if (b && e && e.name === "NotAllowedError") b.hidden = false; }); };
-  vids.forEach((v) => { const b = btn(v); if (b) b.addEventListener("click", () => { seen.set(v, 1); play(v); }); });
+    v.play().then(() => { if (v.paused) return; const b = btn(v); if (b) { if (document.activeElement === b) v.focus({ preventScroll: true }); b.hidden = true; } }).catch((e) => { const b = btn(v); if (b && e && e.name === "NotAllowedError") b.hidden = false; }); };
+  vids.forEach((v) => { const b = btn(v); if (b) b.addEventListener("click", () => { mine.delete(v); seen.set(v, 1); play(v); }); });
   // on phones the opening phone waits for the first scroll, so its first lesson page can be read (owner 2026-11-28)
   let started = false;
   const decide = () => {
-    const ok = vids.filter((v) => (seen.get(v) || 0) >= need(v) && (started || !v.closest(".hero")));
+    const ok = vids.filter((v) => !mine.has(v) && (seen.get(v) || 0) >= need(v) && (started || !v.closest(".hero")));
     if (!ok.length) { vids.forEach((v) => v.pause()); return; }
     const best = ok.reduce((x, y) => ((seen.get(y) || 0) > (seen.get(x) || 0) ? y : x));
     if (best.paused) play(best);
@@ -901,7 +1018,34 @@ fnav.querySelector(".btn").addEventListener("click", (ev) => {
   if (a) ev.currentTarget.href = a.href.replace("utm_campaign%3Dhero", "utm_campaign%3Dnav").replace("ct=site-home-hero", "ct=site-home-nav");
 });
 const hasIO = "IntersectionObserver" in window; // without it the floating menu simply stays hidden
-if (hasIO) new IntersectionObserver((es) => fnav.classList.toggle("on", !es[0].isIntersecting), { rootMargin: "0px 0px 100000px 0px" }).observe(heroStores);
+// A1 (owner 29 Nov): on a phone the bar shows from the first screen (its store buttons start lower down); on wider
+// screens once the opening's buttons have gone. It still steps aside while store buttons are on screen (below).
+const phoneMQ = matchMedia("(max-width: 719px)"); let pastHero = false;
+const setOn = () => fnav.classList.toggle("on", phoneMQ.matches || pastHero);
+if (hasIO) new IntersectionObserver((es) => { pastHero = !es[0].isIntersecting; setOn(); }, { rootMargin: "0px 0px 100000px 0px" }).observe(heroStores);
+if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", setOn); setOn();
+// F1 (owner 29 Nov): next / previous part. "Previous" first goes back to the top of the part you are in, if you are
+// partway down it; the arrows hide at the first and last part and say where they lead
+(function () {
+  const parts = [...document.querySelectorAll("[data-name]")], gos = [...document.querySelectorAll(".go")];
+  // where each part starts, measured from the place a jump lands (its scroll margin below the screen top)
+  const tops = () => parts.map((p) => p.getBoundingClientRect().top - (parseFloat(getComputedStyle(p).scrollMarginTop) || 0));
+  const target = (d) => { const t = tops();
+    if (d > 0) { if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) return -1; return t.findIndex((y) => y > 40); }
+    if (scrollY < 4) return -1; for (let i = t.length - 1; i >= 0; i--) if (t[i] < -40) return i; return -1; };
+  gos.forEach((g) => g.addEventListener("click", () => { const k = target(Number(g.dataset.go)); if (k < 0) return;
+    parts[k].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }));
+  let ticking = false;
+  const bar = document.getElementById("fnav"), rows = [...document.querySelectorAll(".stores")];
+  const upd = () => { ticking = false;
+    const t = tops(); let cur = 0; t.forEach((y, i) => { if (y <= 41) cur = i; }); where.textContent = parts[cur].dataset.name;
+    // the bar steps aside while it would cover a row of store buttons (second look 29 Nov: phones, after a jump to Get Aqal)
+    const r = bar.getBoundingClientRect(); bar.classList.toggle("on-stores", rows.some((x) => { const q = x.getBoundingClientRect(); return q.bottom > r.top && q.top < r.bottom && q.right > r.left && q.left < r.right; }));
+    gos.forEach((g) => { const d = Number(g.dataset.go), k = target(d);
+      g.classList.toggle("off", k < 0); g.setAttribute("aria-label", k < 0 ? (d > 0 ? "Next part" : "Previous part") : (d > 0 ? "Next part: " : "Previous part: ") + parts[k].dataset.name); }); };
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); upd();
+})();
 // and steps aside while any row of store buttons is on screen
 if (hasIO) {
   const shown = new Set();
@@ -924,7 +1068,6 @@ const fill = (n) => {
 };
 const obsName = hasIO && new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return;
-  where.textContent = e.target.dataset.name;
   fnav.classList.toggle("away", ["get", "plans", "end"].includes(e.target.id)); // never "Get Aqal" twice, never over the store buttons
   const p = Number(e.target.dataset.petal || 0);
   if (p > reached) { reached = p; fill(p); }
