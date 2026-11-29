@@ -556,7 +556,10 @@ footer nav { align-items: center; } footer nav span { padding: 10px 0; }
 footer nav a { padding: 10px 0; }
 /* B2: a phone pauses or plays again when tapped */
 .js .phone video { cursor: pointer; }
-.reader.tappable { cursor: pointer; } .reader.held { box-shadow: 0 0 0 2px #8DE8C9 inset; }
+.reader.tappable { cursor: pointer; position: relative; }
+.reader .hold { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; padding: 0; }
+.reader .hold:focus-visible { width: auto; height: auto; clip-path: none; right: 12px; bottom: 12px; min-height: 36px; padding: 0 14px; border-radius: 99px; background: #0B7F62; color: #FFFFFF; font: 700 14px var(--body); }
+.reader .hold[aria-pressed="true"]:focus-visible { background: #8DE8C9; color: #06201A; } .reader.held { box-shadow: 0 0 0 2px #8DE8C9 inset; }
 /* B7: things you can click react to the mouse */
 @media (hover: hover) and (pointer: fine) {
   .badge-link { transition: filter .15s ease, transform .15s ease; }
@@ -918,9 +921,10 @@ once(".family, .tiers, .srcw, .qs");
   const wds = [...card.querySelectorAll(".wd")]; let i = 0, t = null;
   let held = false, pinned = false;
   // B2 (owner 29 Nov): a tap holds the word on screen, another tap lets it go on
-  card.tabIndex = 0; card.setAttribute("role", "group"); card.setAttribute("aria-label", "What you understand, word by word. Tap to hold a word."); card.classList.add("tappable");
-  card.addEventListener("click", () => { pinned = !pinned; card.classList.toggle("held", pinned); });
-  card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); } });
+  // keyboard and screen readers get a real toggle button (Greptile, PR 33): it shows when focused and says if a word is held
+  const hold = document.createElement("button"); hold.type = "button"; hold.className = "hold"; hold.textContent = "Hold this word"; hold.setAttribute("aria-pressed", "false");
+  card.appendChild(hold); card.classList.add("tappable");
+  card.addEventListener("click", () => { pinned = !pinned; card.classList.toggle("held", pinned); hold.setAttribute("aria-pressed", String(pinned)); }); // a click on the button reaches here too
   card.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") held = true; });
   card.addEventListener("pointerleave", () => { held = false; });
   const step = () => { if (held || pinned) return; wds.forEach((w, k) => w.classList.toggle("on", k === i)); big.style.opacity = 0;
@@ -955,6 +959,9 @@ once(".family, .tiers, .srcw, .qs");
       b.addEventListener("click", start);
       v.addEventListener("click", toggle);
       v.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }); });
+    // a clip the visitor started pauses once it is scrolled off screen, and waits for Play again (Greptile, PR 33)
+    const off = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting || v.paused) return; v.pause(); const b = btn(v); if (b) b.hidden = false; }));
+    vids.forEach((v) => off.observe(v));
     return;
   }
   // B2 (owner 29 Nov): a tap (or Enter) on a playing phone pauses it and shows Play; scrolling never restarts it
