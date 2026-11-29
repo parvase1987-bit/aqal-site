@@ -335,7 +335,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   @keyframes glow-in { 0% { opacity: 0; transform: scale(.35); } 60% { opacity: 1; transform: scale(1.15); } 100% { opacity: 1; transform: none; } }
   @keyframes glow-breathe { from { opacity: 1; } to { opacity: .6; } }
   .jpic.grow .topstar { transform-box: fill-box; transform-origin: center; } .jpic.grow .topstar.on { animation: twinkle 1.2s ease-in-out; }
-  .jpic.grow.still .stand.on, .jpic.grow.still .topstar.on, .jpic.grow.still .ms.on .dot { animation: none; } .jpic.grow.still .glow.on { animation: glow-breathe 2.6s ease-in-out infinite alternate; } .jpic.grow.off .glow.on { animation: none; } /* no breathing while off screen */
+  .jpic.grow.still .stand.on, .jpic.grow.still .topstar.on, .jpic.grow.still .ms.on .dot { animation: none; } .jpic.grow.still .glow.on { animation: glow-breathe 2.6s ease-in-out infinite alternate; } .jpic.grow.off .glow.on { animation-play-state: paused; } /* rests while off screen, and does not pop in again on return */
   @keyframes ms-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
   @keyframes stand-up { 0% { transform: scale(1); } 45% { transform: scale(1.08) translateY(-6px); } 100% { transform: none; } }
   @keyframes twinkle { 0%, 100% { transform: none; } 40% { transform: rotate(45deg); } }
@@ -404,7 +404,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   /* the Words phone overlaps into the purple Recite part, so its curve never covers the phone (owner 29 Nov; phones keep the curve) */
   #s5 { z-index: 4; overflow-x: visible; overflow-x: clip; overflow-y: visible; background: none; }
   /* its blue is painted behind, with the Recite curve cut out of its foot, so the purple curve still shows round the phone */
-  #s5::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: #2742C7; -webkit-mask: radial-gradient(ellipse 50% 48px at 50% 100%, transparent 99%, #000 100%); mask: radial-gradient(ellipse 50% 48px at 50% 100%, transparent 99%, #000 100%); }
+  #s5::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: var(--c); -webkit-mask: radial-gradient(ellipse 50% 48px at 50% 100%, transparent 99%, #000 100%); mask: radial-gradient(ellipse 50% 48px at 50% 100%, transparent 99%, #000 100%); }
   #s5 .lift { animation: none; } /* keeps its overhang while the part leaves */ }
 .arc { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); }
 .arc:not(.scene) { padding-top: 64px; }
@@ -795,7 +795,7 @@ once(".family, .tiers");
   const upd = () => { ticking = false; const b = box.getBoundingClientRect(), h = innerHeight; const side = b.top > h ? "below" : b.bottom < 0 ? "above" : "on"; box.classList.toggle("off", side !== "on"); if (side !== "on" && lit.dataset.k === side) return; lit.dataset.k = side; // off screen: drawn once for that side, then nothing to redraw
     // starts once the whole picture is on screen (owner 29 Nov: it began before people noticed it), full as it moves up a
     // third of the screen; a picture taller than 90% of the screen counts only its top 90% (one rule, so turning a tablet never jumps)
-    const H = Math.min(b.height, h * 0.9), from = h * 0.97 - (b.top + H), range = Math.min(h * 0.33, Math.max(40, h * 0.97 - H - 80));
+    const H = Math.min(b.height, h * 0.9), from = h * 0.97 - (b.top + H), range = Math.min(h * 0.33, Math.max(h * 0.12, h * 0.97 - H - Math.min(80, h * 0.1)));
     const k = Math.min(1, Math.max(0, from / range)), p = Math.min(1, k / 0.92);
     const was = done; done = done ? k >= 0.85 : k >= 0.92;
     if (done && !was && (b.bottom <= 0 || b.top >= h)) box.classList.add("still"); else if (!done) box.classList.remove("still");
