@@ -254,6 +254,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-bo
 .journey .n { color: var(--nahw); } .journey .s b { color: var(--sarf); } .journey .b b { color: var(--bala); } .subjects .n b { color: var(--nahw); }
 .subjects li.n { color: inherit; }
 .journey .start { margin: 16px 0 0; font-size: 18px; }
+/* owner 30 Nov: "Aqal" in that line with its icon, in the logo font */
+.aqal-name { display: inline-flex; align-items: center; gap: 6px; vertical-align: -4px; font: 800 1.05em/1 var(--display); letter-spacing: -0.01em; }
+.aqal-name img { width: 22px; height: 22px; border-radius: 6px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 3px 8px -3px rgba(0, 0, 0, .35); }
 .jpic { margin: 0; }
 /* the journey, drawn (owner pick B, 28 Nov): same layout and colours as the lesson picture, so the road can grow */
 .jpic { --panel: #FFFFFF; --arch: #F4EFE1; --ground: #F4EFE1; --star: #DCCFAA; --road: #E7DEC6; --lit: #CDBE95; --leg: #6EC4A8; --top: #0D7F5F; --face: #6EC4A8; --gold: #DB9A1C; --dim: #D9D2BF; }
@@ -747,7 +750,7 @@ footer nav a { padding: 10px 0; }
         <li class="s"><div><b>Sarf</b><i>Morphology</i></div><span>how words are formed from root letters into different patterns, tenses and word types</span></li>
         <li class="b"><div><b>Balagha</b><i>Rhetoric · Eloquence</i></div><span>how meaning is expressed clearly, persuasively and fittingly</span></li>
       </ul>
-      <p class="start">Aqal lessons start from <b class="n">Nahw</b>, and build towards Sarf and Balagha.</p>
+      <p class="start"><span class="aqal-name"><img src="img/icon.png" alt="" width="22" height="22">Aqal</span> lessons start from <b class="n">Nahw</b>, and build towards Sarf and Balagha.</p>
     </div>
   </div>
 </section>
