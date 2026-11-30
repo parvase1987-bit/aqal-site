@@ -969,7 +969,10 @@ once(".family, .tiers, .srcw, .qs");
     v.addEventListener("timeupdate", () => { if (v.currentTime > 0.05) live(); }); });
   if (!("IntersectionObserver" in window)) { document.querySelectorAll("video[data-poster]").forEach((v) => { v.poster = v.dataset.poster; const im = still(v); if (im) im.src = v.dataset.poster; }); return; }
   const vids = [...document.querySelectorAll(".phone video")], seen = new Map();
-  const need = (v) => (v.closest(".hero") ? 0.25 : 0.5); // the opening phone is tall and starts low on short phones
+  const phoneMQ2 = matchMedia("(max-width: 719px)");
+  // the opening phone is tall and starts low on short phones; owner 30 Nov: on phones every clip starts once a fifth of it shows
+  // (at half, the first frame sat still for a long scroll and looked stuck)
+  const need = (v) => (phoneMQ2.matches ? 0.2 : v.closest(".hero") ? 0.25 : 0.5);
   const btn = (v) => v.closest(".phone").querySelector(".playme");
   // B3 (owner 29 Nov): only the opening phone's still loads with the page; the others when they come near the screen
   const near = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const v = e.target;
@@ -1014,7 +1017,7 @@ once(".family, .tiers, .srcw, .qs");
   const io = new IntersectionObserver((es) => {
     es.forEach((e) => seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
     decide();
-  }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+  }, { threshold: [0, 0.2, 0.25, 0.5, 0.75, 1] });
   const go = () => { if (!started) { started = true; decide(); } };
   addEventListener("scroll", go, { passive: true });
   // laptops and tablets: scrolling moves the phone out of view, so it starts 1 s after the page loads (owner 29 Nov)
