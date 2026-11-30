@@ -114,7 +114,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
    middle on wide screens); each part is a screen and a curve tall, so a stop shows that part alone */
 .scene { --ph: clamp(520px, calc(100svh - 190px), 780px); --pw: calc(var(--ph) * 390 / 844);
   position: relative; overflow-x: hidden; overflow: clip; isolation: isolate; color: #FFFFFF; view-timeline: --scene block; }
-.scene > .wrap { display: grid; grid-template-columns: minmax(0, 600px) calc(var(--pw) + 48px); justify-content: center; column-gap: clamp(40px, 6vw, 110px); min-height: min(calc(100svh + 48px), 1048px); padding-block: 32px;
+.scene > .wrap { display: grid; grid-template-columns: minmax(0, 600px) calc(var(--pw) + 48px); justify-content: center; column-gap: clamp(40px, 6vw, 110px); min-height: calc(100svh + 48px); padding-block: 32px;
   grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". stage" "copy stage" "detail stage" ". stage"; }
 .scene.flip > .wrap { grid-template-columns: calc(var(--pw) + 48px) minmax(0, 600px); grid-template-areas: "stage ." "stage copy" "stage detail" "stage ."; }
 .copy { grid-area: copy; min-width: 0; position: relative; z-index: 2; }
@@ -202,7 +202,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-bo
 /* layout A, centred and wider (owner 2026-11-28): the first sentence big, the second smaller, the rest a caption */
 .why .wrap { text-align: center; }
 /* owner 30 Nov: a screen and a curve tall on wide screens, its words and cards centred, so a stop shows this part alone */
-@media (min-width: 720px) { .why .wrap { display: grid; align-content: center; min-height: min(calc(100svh + 48px), 1100px); padding-bottom: clamp(104px, 12vw, 140px); } }
+@media (min-width: 720px) { .why .wrap { display: grid; align-content: center; min-height: calc(100svh + 48px); padding-bottom: clamp(104px, 12vw, 140px); } }
 .why .top { display: grid; gap: 22px; justify-items: center; }
 .why .lead { font: 800 clamp(30px, 4.2vw, 56px)/1.16 var(--display); max-width: 30ch; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
 .why .mid { margin: 0; max-width: 52ch; font: 700 clamp(19px, 1.9vw, 25px)/1.45 var(--body); color: #C9CEE6; text-wrap: balance; }
