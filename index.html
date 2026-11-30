@@ -961,7 +961,7 @@ once(".family, .tiers, .srcw, .qs");
   const btn = (v) => v.closest(".phone").querySelector(".playme");
   // B3 (owner 29 Nov): only the opening phone's still loads with the page; the others when they come near the screen
   const near = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const v = e.target;
-    if (v.dataset.poster) { v.poster = v.dataset.poster; const im = still(v); if (im) im.src = v.dataset.poster; delete v.dataset.poster; } near.unobserve(v); }), { rootMargin: "1600px 0px" }); // owner 30 Nov: further ahead, so a quick scroll never meets an empty screen
+    if (v.dataset.poster) { v.poster = v.dataset.poster; const im = still(v); if (im) im.src = v.dataset.poster; delete v.dataset.poster; } near.unobserve(v); }), { rootMargin: matchMedia("(max-width: 719px)").matches ? "1600px 0px" : "900px 0px" }); // owner 30 Nov: further ahead on phones (a quick flick), so it never meets an empty screen; wider screens keep B3
   vids.forEach((v) => { if (v.dataset.poster) near.observe(v); });
   // B10 + B6 (owner 29 Nov): with reduced motion or Data Saver nothing plays by itself; each phone shows its still and a
   // Play button, and plays only when asked (a tap on the playing phone pauses it again)
