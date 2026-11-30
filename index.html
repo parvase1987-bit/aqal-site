@@ -257,8 +257,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-bo
 .journey .start b.s { color: var(--sarf); } .journey .start b.b { color: var(--bala); } /* owner 30 Nov: each subject in its own colour */
 /* owner 30 Nov: "Aqal" in that line with its icon, in the logo font */
 /* owner 30 Nov: the icon on the left, the whole sentence lined up beside it (it overlapped the second line inline) */
-.journey .start { display: flex; align-items: flex-start; gap: 12px; }
-.start-icon { flex: none; width: 28px; height: 28px; margin-top: 1px; border-radius: 7px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 3px 8px -3px rgba(0, 0, 0, .35); }
+.journey .start { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); } /* owner 30 Nov: a box like the table above, same width, edge and inner padding, so the icon lines up with the subject names */
+@media (max-width: 719px) { .journey .start { padding: 12px 14px; } }
+.start-icon { flex: none; width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 3px 8px -3px rgba(0, 0, 0, .35); }
 .aqal-name { font: 800 1.05em var(--display); letter-spacing: -0.01em; }
 .jpic { margin: 0; }
 /* the journey, drawn (owner pick B, 28 Nov): same layout and colours as the lesson picture, so the road can grow */
@@ -556,7 +557,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 /* A11: Plans, Sources and Questions centred like the parts above; the small print under the button, readable */
 .calm .settle { text-align: center; } .calm .mark { justify-content: center; } .calm .intro { margin-inline: auto; }
 .plans .after { flex-direction: column; text-align: center; }
-.plans .after p { font-size: 13px; line-height: 1.55; max-width: 58ch; } /* owner 30 Nov: reads as fine print, still clear next to the prices */
+.plans .after p { font-size: 13px; line-height: 1.55; max-width: 58ch; text-align: justify; text-align-last: center; } /* owner 30 Nov: justified, each line fills the width */ /* owner 30 Nov: reads as fine print, still clear next to the prices */
 .srcw { max-width: 70ch; margin-inline: auto; }
 .faq .qs { margin-inline: auto; }
 /* B8: links in small text keep a 44 px tap area without moving the text */
