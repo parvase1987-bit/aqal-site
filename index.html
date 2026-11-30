@@ -139,7 +139,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 .centre .mark, .why .mark { justify-content: center; }
 .end-brand { display: grid; justify-items: center; gap: 10px; margin: 0 0 20px; font: 800 42px var(--display); letter-spacing: -0.01em; }
 .end-icon { display: block; margin: 0; width: 104px; height: 104px; border-radius: 26px; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .35); }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-bottom: 96px; } /* keyboard focus never lands under the bottom bar (Fable 30 Nov) */
 /* the icon is green like the green bands: a thin white ring keeps its edge visible on every colour (owner 2026-11-28) */
 .brand img, .mark img, .end-icon { box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 4px 12px -4px rgba(0, 0, 0, .35); }
 /* the opening's "5-minute lessons": a plain line in gold, nothing that looks pressable (owner 2026-11-28) */
@@ -165,6 +165,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .phone video, .phone img { position: absolute; inset: 5.4% 0 0 0; width: 100%; height: 94.6%; object-fit: contain; object-position: bottom; display: block; } /* owner 28-29 Nov: the recording starts under the island (its X and "Marked as known" message sit at its very top) and fits whole, so the app's bottom buttons show in full too; a hair of black at each side blends into the frame */
 .js .phone video:not(.live) { opacity: 0; } /* owner 30 Nov: the still under it shows until the first frame is drawn */
 .phone .island { position: absolute; top: 1.2%; left: 50%; width: 30%; height: 3.2%; border-radius: 99px; background: #05060C; transform: translateX(-50%); z-index: 2; }
+/* G (owner 30 Nov, frames v2 picked: mock-up KUwbfsi34DqHV5Ly3pSuTL): a thin edge and round corners like current phones; the
+   app's top colour fills the strip above the recording, so the pill (iPhone) or the camera dot sits on plain colour and
+   hides nothing. The dark Practice phone keeps its frame. */
+.phone.modern { padding: 1.4%; border-radius: 17% / 7.9%; background: #0A0A0C; box-shadow: 0 40px 80px -30px rgba(6, 10, 30, .65), 0 0 0 1.5px #9A9BA0, 0 0 0 2.5px #3C3D42; }
+.phone.modern .scr { border-radius: 15.4% / 7.1%; background: var(--top, #0B0D17); }
+.phone.modern .island { top: 1.3%; width: 30%; height: 3.4%; background: #000000; }
+.phone.modern.dot .island { top: 1.7%; width: 4%; height: auto; aspect-ratio: 1; border-radius: 50%; }
 .phone .sweep { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%); transform: translateX(-120%); }
 /* real app screens you turn yourself (Words, Beauty) */
 
@@ -573,6 +580,8 @@ footer nav a { padding: 10px 0; }
   .scene { --ph: clamp(480px, calc(100svh - 220px), 600px); }
   .scene > .wrap { min-height: 0; padding-block: 56px 104px; grid-template-columns: minmax(0, 1fr) calc(var(--pw) + 32px); }
   .scene:not(.hero):not(.centre) > .wrap { padding-bottom: 104px; } /* wins over the 64 px rule above */
+  /* smaller iPads sideways (owner 30 Nov, point 3): a part fills the screen, so a stop shows no part after it */
+  @media (orientation: landscape) { .scene:not(.hero):not(.centre) > .wrap { min-height: calc(100svh + 48px); } }
   .scene.flip > .wrap { grid-template-columns: calc(var(--pw) + 32px) minmax(0, 1fr); }
   .scene.arc > .wrap, .scene.under:not(.centre) > .wrap { padding-top: 88px; }
   .lift { right: 16px; } .flip .lift { left: 16px; }
@@ -607,7 +616,7 @@ footer nav a { padding: 10px 0; }
     </div>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-learn.mp4" poster="img/loop-learn.jpg" data-steps="learn" muted playsinline loop preload="none" aria-label="Lesson 1 opened from Home: its first page, with Ism, Fi'l and Harf opened one by one"></video><i class="sweep"></i></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
+      <div class="lift"><div class="phone modern" style="--top:#F3F4FB"><div class="scr"><i class="island"></i><video data-src="video/loop-learn.mp4" poster="img/loop-learn.jpg" data-steps="learn" muted playsinline loop preload="none" aria-label="Lesson 1 opened from Home: its first page, with Ism, Fi'l and Harf opened one by one"></video><i class="sweep"></i></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
     </div>
   </div>
 </section>
@@ -653,7 +662,7 @@ footer nav a { padding: 10px 0; }
     <p class="detail">Each lesson teaches one idea, then you use it on an Ayah from the Quran.</p>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-daily.mp4" data-poster="img/loop-daily.jpg" data-steps="daily" muted playsinline loop preload="none" aria-label="Lesson 1 complete, then Home opens its words to practice next"></video><noscript><img src="img/loop-daily.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
+      <div class="lift"><div class="phone modern dot" style="--top:#F3F4FB"><div class="scr"><i class="island"></i><video data-src="video/loop-daily.mp4" data-poster="img/loop-daily.jpg" data-steps="daily" muted playsinline loop preload="none" aria-label="Lesson 1 complete, then Home opens its words to practice next"></video><noscript><img src="img/loop-daily.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
     </div>
   </div>
 </section>
@@ -686,7 +695,7 @@ footer nav a { padding: 10px 0; }
     <ol class="days" aria-hidden="true"><li><b>3</b>days</li><li><b>7</b>days</li><li><b>21</b>days</li><li><b>60</b>days</li><li><b>120</b>days</li></ol>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-words.mp4" data-poster="img/loop-words.jpg" data-steps="words" muted playsinline loop preload="none" aria-label="A word card turned to its meaning, then I know it, then the next word"></video><noscript><img src="img/loop-words.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
+      <div class="lift"><div class="phone modern" style="--top:#D5E4E5"><div class="scr"><i class="island"></i><video data-src="video/loop-words.mp4" data-poster="img/loop-words.jpg" data-steps="words" muted playsinline loop preload="none" aria-label="A word card turned to its meaning, then I know it, then the next word"></video><noscript><img src="img/loop-words.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
     </div>
   </div>
 </section>
@@ -702,7 +711,7 @@ footer nav a { padding: 10px 0; }
     <p class="detail">A certificate for every module and level you pass, every rank you reach and your word and Ayah milestones, with your name on it.</p>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-cert.mp4" data-poster="img/loop-cert.jpg" data-steps="cert" muted playsinline loop preload="none" aria-label="A certificate arrives: its gold frame draws itself, the lines appear, and the learner's name writes in"></video><noscript><img src="img/loop-cert.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
+      <div class="lift"><div class="phone modern dot" style="--top:#F3F4FB"><div class="scr"><i class="island"></i><video data-src="video/loop-cert.mp4" data-poster="img/loop-cert.jpg" data-steps="cert" muted playsinline loop preload="none" aria-label="A certificate arrives: its gold frame draws itself, the lines appear, and the learner's name writes in"></video><noscript><img src="img/loop-cert.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
     </div>
   </div>
 </section>
@@ -717,7 +726,7 @@ footer nav a { padding: 10px 0; }
     </div>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><img src="img/c-1.jpg" loading="lazy" alt="A bonus lesson page: three Arabic words for camel, each for a different age or use"></div></div></div>
+      <div class="lift"><div class="phone modern" style="--top:#F5F3FB"><div class="scr"><i class="island"></i><img src="img/c-1.jpg" loading="lazy" alt="A bonus lesson page: three Arabic words for camel, each for a different age or use"></div></div></div>
     </div>
   </div>
 </section>
@@ -1042,7 +1051,9 @@ if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", setOn); setOn()
     const max = document.documentElement.scrollHeight - innerHeight;
     return parts.map((p, i) => { const r = p.getBoundingClientRect(), y0 = r.top + scrollY - top0; let y;
       if (i === 0 || r.height <= innerHeight - top0 + 60) y = y0; // the opening's stop is the page top
-      else { const w = p.querySelector(".mark, .brand, .end-brand, h2, h1"); y = w ? Math.max(y0, w.getBoundingClientRect().top + scrollY - top0 - 24) : y0; }
+      else { // the higher of its first words and its phone (Fable 30 Nov: on short wide windows the phone starts above the words)
+        const tops = [p.querySelector(".mark, .brand, .end-brand, h2, h1"), p.querySelector(".lift")].filter(Boolean).map((e) => e.getBoundingClientRect().top);
+        y = tops.length ? Math.max(y0, Math.min(...tops) + scrollY - top0 - 24) : y0; }
       return Math.round(Math.min(max, Math.max(0, y))); }); };
   const target = (d, s = stops()) => { const y = scrollY;
     if (d > 0) return s.findIndex((v) => v > y + 8);
@@ -1051,7 +1062,7 @@ if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", setOn); setOn()
   // unless the visitor has scrolled themselves since
   let want = null, guard = 0, early = 0;
   const finish = () => { clearTimeout(guard); clearTimeout(early); if (want !== null && Math.abs(scrollY - want) > 2) scrollTo(0, want); want = null; };
-  ["wheel", "touchstart", "keydown"].forEach((t) => addEventListener(t, () => { want = null; }, { passive: true }));
+  ["wheel", "touchstart", "keydown", "pointerdown", "mousedown"].forEach((t) => addEventListener(t, () => { want = null; }, { passive: true }));
   if ("onscrollend" in window) addEventListener("scrollend", () => { if (want !== null) finish(); });
   gos.forEach((g) => g.addEventListener("click", () => { const k = target(Number(g.dataset.go)); if (k < 0) return;
     const y = stops()[k], from = scrollY; want = y; scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
