@@ -69,13 +69,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 .s-orange :focus-visible { outline-color: #2A1700; }
 
 /* ── the floating nav ── */
-.fnav { position: fixed; z-index: 35; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 16px); transform: translateX(-50%);
+/* owner 30 Nov: at the bottom centre on every screen, with the rosette everywhere; a fixed width, so the arrows never move */
+.fnav { position: fixed; z-index: 35; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); transform: translateX(-50%); width: min(calc(100vw - 24px), 440px);
   display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 8px; border-radius: 999px; background: var(--surface); color: var(--fg);
   box-shadow: 0 10px 30px -10px rgba(9, 13, 32, .45), 0 0 0 1px var(--line); white-space: nowrap; }
 .js .fnav { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s; }
 .js .fnav.on { opacity: 1; visibility: visible; }
 .js .fnav.on.away .btn, .js .fnav.by-stores .btn { visibility: hidden; } .js .fnav.on.on-stores { opacity: 0; visibility: hidden; } /* keeps its place, so the arrows never move */ /* owner 29 Nov round 4: only Get Aqal steps aside near store buttons; the arrows stay */
-.fnav .where { font-weight: 700; font-size: 15px; min-width: 9.5em; }
+.fnav .where { font-weight: 700; font-size: 15px; flex: 1 1 auto; min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; }
 .fnav .btn { min-height: 40px; padding: 0 16px; font-size: 15px; box-shadow: none; }
 .rosette { width: 34px; height: 34px; display: block; overflow: visible; }
 .rosette .p { fill: var(--line); transition: fill .3s ease; }
@@ -109,11 +110,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 .web-link { font-weight: 700; text-underline-offset: 4px; }
 
 /* ── the scenes ── */
-.scene { --ph: clamp(560px, calc(100svh - 100px), 820px); --pw: calc(var(--ph) * 390 / 844);
+/* owner 30 Nov: the phone ends above the floating bar, and words + phone sit together as one centred group (no empty
+   middle on wide screens); each part is a screen and a curve tall, so a stop shows that part alone */
+.scene { --ph: clamp(520px, calc(100svh - 190px), 780px); --pw: calc(var(--ph) * 390 / 844);
   position: relative; overflow-x: hidden; overflow: clip; isolation: isolate; color: #FFFFFF; view-timeline: --scene block; }
-.scene > .wrap { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; min-height: min(100svh, 1000px); padding-block: 32px;
+.scene > .wrap { display: grid; grid-template-columns: minmax(0, 600px) calc(var(--pw) + 48px); justify-content: center; column-gap: clamp(40px, 6vw, 110px); min-height: calc(100svh + 48px); padding-block: 32px;
   grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". stage" "copy stage" "detail stage" ". stage"; }
-.scene.flip > .wrap { grid-template-areas: "stage ." "stage copy" "stage detail" "stage ."; }
+.scene.flip > .wrap { grid-template-columns: calc(var(--pw) + 48px) minmax(0, 600px); grid-template-areas: "stage ." "stage copy" "stage detail" "stage ."; }
 .copy { grid-area: copy; min-width: 0; position: relative; z-index: 2; }
 .scene .detail { grid-area: detail; position: relative; z-index: 2; }
 .head { font-size: clamp(40px, 5vw, 68px); line-height: 1.08; }
@@ -136,7 +139,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 .centre .mark, .why .mark { justify-content: center; }
 .end-brand { display: grid; justify-items: center; gap: 10px; margin: 0 0 20px; font: 800 42px var(--display); letter-spacing: -0.01em; }
 .end-icon { display: block; margin: 0; width: 104px; height: 104px; border-radius: 26px; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .35); }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-bottom: 96px; } /* keyboard focus never lands under the bottom bar (Fable 30 Nov) */
 /* the icon is green like the green bands: a thin white ring keeps its edge visible on every colour (owner 2026-11-28) */
 .brand img, .mark img, .end-icon { box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 4px 12px -4px rgba(0, 0, 0, .35); }
 /* the opening's "5-minute lessons": a plain line in gold, nothing that looks pressable (owner 2026-11-28) */
@@ -160,7 +163,15 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .phone .scr { position: relative; width: 100%; height: 100%; border-radius: 11% / 5%; overflow: hidden; background: #0B0D17; }
 /* the recording starts just under the island, like a real status bar: nothing in the app hides behind it (owner 2026-11-28) */
 .phone video, .phone img { position: absolute; inset: 5.4% 0 0 0; width: 100%; height: 94.6%; object-fit: contain; object-position: bottom; display: block; } /* owner 28-29 Nov: the recording starts under the island (its X and "Marked as known" message sit at its very top) and fits whole, so the app's bottom buttons show in full too; a hair of black at each side blends into the frame */
+.js .phone video:not(.live) { opacity: 0; } /* owner 30 Nov: the still under it shows until the first frame is drawn */
 .phone .island { position: absolute; top: 1.2%; left: 50%; width: 30%; height: 3.2%; border-radius: 99px; background: #05060C; transform: translateX(-50%); z-index: 2; }
+/* G (owner 30 Nov, frames v2 picked: mock-up KUwbfsi34DqHV5Ly3pSuTL): a thin edge and round corners like current phones; the
+   app's top colour fills the strip above the recording, so the pill (iPhone) or the camera dot sits on plain colour and
+   hides nothing. The dark Practice phone keeps its frame. */
+.phone.modern { padding: 1.4%; border-radius: 17% / 7.9%; background: #0A0A0C; box-shadow: 0 40px 80px -30px rgba(6, 10, 30, .65), 0 0 0 1.5px #9A9BA0, 0 0 0 2.5px #3C3D42; }
+.phone.modern .scr { border-radius: 15.4% / 7.1%; background: var(--top, #0B0D17); }
+.phone.modern .island { top: 1.3%; width: 30%; height: 3.4%; background: #000000; }
+.phone.modern.dot .island { top: 1.7%; width: 4%; height: auto; aspect-ratio: 1; border-radius: 50%; }
 .phone .sweep { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%); transform: translateX(-120%); }
 /* real app screens you turn yourself (Words, Beauty) */
 
@@ -190,12 +201,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .why .wrap { display: block; padding-block: clamp(72px, 10vw, 120px); }
 /* layout A, centred and wider (owner 2026-11-28): the first sentence big, the second smaller, the rest a caption */
 .why .wrap { text-align: center; }
+/* owner 30 Nov: a screen and a curve tall on wide screens, its words and cards centred, so a stop shows this part alone */
+@media (min-width: 720px) { .why .wrap { display: grid; align-content: center; min-height: calc(100svh + 48px); padding-bottom: clamp(104px, 12vw, 140px); } }
 .why .top { display: grid; gap: 22px; justify-items: center; }
 .why .lead { font: 800 clamp(30px, 4.2vw, 56px)/1.16 var(--display); max-width: 30ch; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
 .why .mid { margin: 0; max-width: 52ch; font: 700 clamp(19px, 1.9vw, 25px)/1.45 var(--body); color: #C9CEE6; text-wrap: balance; }
 .why .mid em { font-style: normal; color: var(--gold); }
 .why .twice { text-align: left; }
-.why .caption { margin: 14px auto 0; color: #A3ABD0; font-size: 17px; max-width: 60ch; }
 .twice { margin-top: clamp(44px, 6vw, 64px); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .ay { border-radius: 22px; padding: 26px 24px 24px; background: #121834; border: 1px solid #283059; min-width: 0; color: #EDEFFA; }
 .ay .tag { font: 700 13px var(--body); letter-spacing: .08em; text-transform: uppercase; color: #A3ABD0; }
@@ -298,7 +310,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .srcl li { margin: 8px 0; } .srcl b { color: var(--brand); font-weight: 700; }
 .sources .fix { margin: 16px 0 0; color: var(--muted); max-width: 62ch; }
 .sources .fix a { color: var(--brand); font-weight: 700; }
-.sources p { color: var(--muted); max-width: 62ch; } .sources .mark { color: var(--fg); }
+.sources p { color: var(--muted); max-width: 62ch; } .sources .mark { color: var(--fg); max-width: none; } /* owner 30 Nov: the logo centred over the heading, as on Questions */
 .faq .qs { margin-top: 24px; max-width: 820px; }
 .faq details { border-top: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 0; } /* owner 28 Nov: no line under the last question */
@@ -308,7 +320,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .faq details[open] summary::after { transform: rotate(45deg); } /* the + turns into an x (owner 29 Nov) */
 .faq details p { margin: 0 0 18px; color: var(--muted); max-width: 66ch; }
 
-footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var(--muted); font-size: 15px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer { border-top: 1px solid var(--line); padding-block: 28px 110px; /* room for the floating bar (owner 30 Nov: bottom centre everywhere) */ color: var(--muted); font-size: 15px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 footer a { color: var(--brand); }
 footer nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 20px; }
 footer nav a { font-weight: 700; padding: 6px 0; }
@@ -412,17 +424,14 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   .js .settle > *, .js .phone, .js .ay, .js .tier, .js .family .tab, .js .family .fph, .js .end-icon, .js .mark img { opacity: 1 !important; animation: none !important; transition: none !important; } .js .settle .pill::before, .js .settle .gold::before { clip-path: none !important; } }
 /* no clean cuts (owner 28 Nov): a part with .arc starts with a soft curve that rises over the part above */
 @media (min-width: 720px) { .scene.under { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); } .scene.under:not(.centre) > .wrap { padding-top: 56px; }
-  /* the Words phone overlaps into the next part (Beauty), so its curve never covers the phone (owner 29 Nov; phones keep the curve) */
-  #s5 { z-index: 4; overflow-x: visible; overflow-x: clip; overflow-y: visible; background: none; }
-  /* its blue is painted behind, with the next part's curve cut out of its foot, so that curve still shows round the phone */
-  #s5::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: var(--c); -webkit-mask: radial-gradient(ellipse 50% 48px at 50% 100%, transparent 99%, #000 100%); mask: radial-gradient(ellipse 50% 48px at 50% 100%, transparent 99%, #000 100%); }
-  #s5 .lift { animation: none; } /* keeps its overhang while the part leaves */ }
+  /* owner 30 Nov: the Words phone no longer reaches into the next part: it sits whole in its own, above the next curve */
+  .scene.centre:not(.hero) > .wrap { padding-bottom: 96px; }
+  .centre .stage { height: var(--ph); } }
 .arc { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); }
 .arc:not(.scene) { padding-top: 64px; }
 .scene.arc > .wrap { padding-top: 56px; }
 .scene:not(.hero) > .wrap { padding-bottom: 64px; }
 
-@media (max-width: 719px) { #learn { padding-top: 110px; } } /* room for the Beauty phone that overlaps into this part (owner 28 Nov) */
 /* the opening ends on a clean straight edge above the dark part (owner 29 Nov: no colour blend) */
 .hero > .wrap { padding-bottom: 72px; }
 /* ── phones: copy, then the phone, then the detail line ── */
@@ -432,18 +441,15 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   .scene > .wrap, .scene.flip > .wrap, .scene.centre > .wrap { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "copy" "detail" "days" "stage"; row-gap: 0; min-height: 0; padding-block: 48px 0; }
   .scene { --pw: min(70vw, 290px); }
   .scene .detail { margin-top: 14px; }
-  .stage, .centre .stage { margin-top: 30px; height: calc(var(--ph) * .86); }
-  .hero .stage { height: calc(var(--ph) * .9); }
+  .stage, .centre .stage { margin-top: 30px; height: var(--ph); }
   /* the edges between parts (owner 28 Nov): no straight cut through a phone. "arc": the part starts with a soft curve that rises over the phone above it (no overlaps: they crowded the phone buttons) */
   .arc { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); }
   .scene.arc > .wrap { padding-top: 96px; }
-  .scene:not(.hero) > .wrap { padding-bottom: 56px; } /* room under each phone, so the next part's curve never covers its buttons */
-  .scene:not(.ov):not(.hero) .stage { height: var(--ph); } /* a phone that doesn't overlap sits fully inside its part */
-  /* overlap (owner's alternating rule): the phone reaches over the edge into the next part; "under" makes room for it */
-  .scene.ov { z-index: 3; overflow-x: visible; overflow-x: clip; overflow-y: visible; } /* iOS 15 (no clip): visible, never a scroll box inside the part */
-  .scene.ov .star { width: min(120vw, calc(var(--ph) * .86 - 110px)); }
-  .scene.lead { z-index: 4; } /* the Daily phone sits over the Practise curve (overlap, owner 28 Nov) */
-  .scene.under { z-index: 1; } .scene.under > .wrap { padding-top: calc(var(--ph) * .14 + 4px); }
+  /* owner 30 Nov: no phone reaches into the next part any more; each sits whole inside its own part, with room under it
+     for the next part's curve (48 px) and a little air */
+  .scene:not(.hero) > .wrap { padding-bottom: 92px; }
+  .scene.under { position: relative; z-index: 3; margin-top: -48px; border-radius: 50% 50% 0 0 / 48px 48px 0 0; box-shadow: 0 -14px 30px -20px rgba(0, 0, 0, .45); }
+  .scene.under > .wrap { padding-top: 96px; }
   .scene.mid .copy, .scene.mid .detail, .scene.mid .mark { text-align: center; justify-content: center; margin-left: auto; margin-right: auto; }
   .scene.mid .detail { max-width: 36ch; }
   .days li { min-width: 0; flex: 1; font-size: 13px; } .days li b { width: 40px; height: 40px; font-size: 16px; } .days li + li::before { top: 20px; }
@@ -466,7 +472,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   .twice { grid-template-columns: 1fr; }
   .get-grid { grid-template-columns: 1fr; grid-template-areas: "text" "fam" "act"; }
   .get-act { margin-top: 0; }
-  .family { height: 330px; margin: 30px 0 26px; }
+  .family { height: 372px; margin: 30px 0 26px; } /* owner 30 Nov: the tilted phone ends above the store buttons */
   @media (max-width: 359px) { .family { transform: scale(.88); } }
   .family .tab { width: 210px; right: auto; left: calc(50% - 60px); } .family .fph { width: 140px; right: auto; left: calc(50% - 150px); top: 40px; }
   /* the opening phone turns on its middle here (see .phone above), so it swings less */
@@ -479,8 +485,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   .days { width: 100%; max-width: 340px; }
   .tier { padding: 16px 14px; } .tier .price { font-size: 26px; } .tier .per { font-size: 14px; }
   .tiers { grid-template-columns: 1fr 1fr; }
-  .fnav { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); }
-  .fnav .where { min-width: 0; font-size: 14px; }
+  .fnav .where { font-size: 14px; }
   @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
     .js .scene:not(.hero) .phone, .js .scene:not(.hero) .phone.in { animation: rise-m linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
     @keyframes rise-m { from { transform: translateY(56px) scale(.9) rotate(calc(var(--rot0) * .78)); opacity: .5; } to { transform: rotate(var(--rot)); opacity: 1; } }
@@ -512,13 +517,13 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 .fnav { gap: 6px; }
 /* B8: the floating button is a full 44 px tall */
 .fnav .btn { min-height: 44px; }
-/* A7: on wide screens the floating bar sits top right, in the empty margin, never over a centred heading */
-@media (min-width: 720px) { .fnav { left: auto; right: max(20px, env(safe-area-inset-right, 0px)); transform: none; } .fnav .where { min-width: 0; width: 9.5em; text-align: center; overflow: hidden; text-overflow: ellipsis; } }
+/* owner 30 Nov: the rosette shows on phones too (a little smaller), the bar stays at the bottom centre (A7 dropped) */
 @media (max-width: 719px) {
-  .fnav .ros-wrap { display: none; } /* room for the arrows on a phone */
-  .fnav .where { width: 8.5em; text-align: center; overflow: hidden; text-overflow: ellipsis; }
-  @media (max-width: 339px) { .fnav .where { width: 7.5em; } }
-  .fnav { padding-left: 4px; }
+  .fnav { padding-left: 6px; gap: 2px; }
+  .fnav .rosette { width: 30px; height: 30px; }
+  .go { width: 40px; height: 40px; }
+  .fnav .btn { padding: 0 14px; }
+  @media (max-width: 374px) { .fnav .where { font-size: 13px; } .fnav .btn { padding: 0 10px; font-size: 14px; } }
 }
 /* A8: the three store buttons the same height (Google's artwork is a little wider), in one row that wraps */
 .stores { --bh: 52px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -527,7 +532,6 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 .closing .stores { justify-content: center; }
 @media (max-width: 719px) { .stores { --bh: clamp(40px, 12.4vw, 50px); gap: 10px; } }
 @media (min-width: 720px) and (max-width: 839px) { .stores { --bh: 44px; } }
-@media (min-width: 720px) { [data-name] { scroll-margin-top: 72px; } }
 /* A9: the plain Ayah sits in the middle of its card, not at the top of an empty box */
 .twice .ay:not(.on) { display: flex; flex-direction: column; }
 .twice .ay:not(.on) .plain { margin-block: auto; padding-top: 14px; }
@@ -574,9 +578,13 @@ footer nav a { padding: 10px 0; }
 @media (min-width: 720px) and (max-width: 1099px) {
   .wrap { padding-left: max(44px, env(safe-area-inset-left, 0px)); padding-right: max(44px, env(safe-area-inset-right, 0px)); }
   .scene { --ph: clamp(480px, calc(100svh - 220px), 600px); }
-  .scene > .wrap { min-height: 0; padding-block: 56px 64px; }
+  .scene > .wrap { min-height: 0; padding-block: 56px 104px; grid-template-columns: minmax(0, 1fr) calc(var(--pw) + 32px); }
+  .scene:not(.hero):not(.centre) > .wrap { padding-bottom: 104px; } /* wins over the 64 px rule above */
+  /* smaller iPads sideways (owner 30 Nov, point 3): a part fills the screen, so a stop shows no part after it */
+  @media (orientation: landscape) { .scene:not(.hero):not(.centre) > .wrap { min-height: calc(100svh + 48px); } }
+  .scene.flip > .wrap { grid-template-columns: calc(var(--pw) + 32px) minmax(0, 1fr); }
   .scene.arc > .wrap, .scene.under:not(.centre) > .wrap { padding-top: 88px; }
-  .lift { right: 24px; } .flip .lift { left: 24px; }
+  .lift { right: 16px; } .flip .lift { left: 16px; }
   .hero .head { font-size: clamp(40px, 6vw, 60px); }
   .tiers { grid-template-columns: 1fr 1fr; row-gap: 26px; }
 }
@@ -608,7 +616,7 @@ footer nav a { padding: 10px 0; }
     </div>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-learn.mp4" poster="img/loop-learn.jpg" data-steps="learn" muted playsinline loop preload="none" aria-label="Lesson 1 opened from Home: its first page, with Ism, Fi'l and Harf opened one by one"></video><i class="sweep"></i></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
+      <div class="lift"><div class="phone modern" style="--top:#F3F4FB"><div class="scr"><i class="island"></i><video data-src="video/loop-learn.mp4" poster="img/loop-learn.jpg" data-steps="learn" muted playsinline loop preload="none" aria-label="Lesson 1 opened from Home: its first page, with Ism, Fi'l and Harf opened one by one"></video><i class="sweep"></i></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
     </div>
   </div>
 </section>
@@ -640,7 +648,6 @@ footer nav a { padding: 10px 0; }
         <p class="mean">"Allah created the heavens and the earth in truth." Al-'Ankabut 29:44</p>
       </div>
     </div>
-    <p class="caption">You start to see how an Ayah is built: which word is the doer, which is the action, and why the endings change.</p>
   </div>
 </section>
 
@@ -655,7 +662,7 @@ footer nav a { padding: 10px 0; }
     <p class="detail">Each lesson teaches one idea, then you use it on an Ayah from the Quran.</p>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-daily.mp4" data-poster="img/loop-daily.jpg" data-steps="daily" muted playsinline loop preload="none" aria-label="Lesson 1 complete, then Home opens its words to practice next"></video><noscript><img src="img/loop-daily.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
+      <div class="lift"><div class="phone modern dot" style="--top:#F3F4FB"><div class="scr"><i class="island"></i><video data-src="video/loop-daily.mp4" data-poster="img/loop-daily.jpg" data-steps="daily" muted playsinline loop preload="none" aria-label="Lesson 1 complete, then Home opens its words to practice next"></video><noscript><img src="img/loop-daily.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
     </div>
   </div>
 </section>
@@ -688,7 +695,7 @@ footer nav a { padding: 10px 0; }
     <ol class="days" aria-hidden="true"><li><b>3</b>days</li><li><b>7</b>days</li><li><b>21</b>days</li><li><b>60</b>days</li><li><b>120</b>days</li></ol>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-words.mp4" data-poster="img/loop-words.jpg" data-steps="words" muted playsinline loop preload="none" aria-label="A word card turned to its meaning, then I know it, then the next word"></video><noscript><img src="img/loop-words.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
+      <div class="lift"><div class="phone modern" style="--top:#D5E4E5"><div class="scr"><i class="island"></i><video data-src="video/loop-words.mp4" data-poster="img/loop-words.jpg" data-steps="words" muted playsinline loop preload="none" aria-label="A word card turned to its meaning, then I know it, then the next word"></video><noscript><img src="img/loop-words.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
     </div>
   </div>
 </section>
@@ -704,7 +711,7 @@ footer nav a { padding: 10px 0; }
     <p class="detail">A certificate for every module and level you pass, every rank you reach and your word and Ayah milestones, with your name on it.</p>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><video data-src="video/loop-cert.mp4" data-poster="img/loop-cert.jpg" data-steps="cert" muted playsinline loop preload="none" aria-label="A certificate arrives: its gold frame draws itself, the lines appear, and the learner's name writes in"></video><noscript><img src="img/loop-cert.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
+      <div class="lift"><div class="phone modern dot" style="--top:#F3F4FB"><div class="scr"><i class="island"></i><video data-src="video/loop-cert.mp4" data-poster="img/loop-cert.jpg" data-steps="cert" muted playsinline loop preload="none" aria-label="A certificate arrives: its gold frame draws itself, the lines appear, and the learner's name writes in"></video><noscript><img src="img/loop-cert.jpg" alt=""></noscript></div><i class="pbar" aria-hidden="true"><b></b></i><button type="button" class="playme" hidden>Play</button></div></div>
     </div>
   </div>
 </section>
@@ -719,7 +726,7 @@ footer nav a { padding: 10px 0; }
     </div>
     <div class="stage">
       <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 23 L83 17 L77 39 L96 50 L77 61 L83 83 L61 77 L50 96 L39 77 L17 83 L23 61 L4 50 L23 39 L17 17 L39 23 Z"/></svg>
-      <div class="lift"><div class="phone"><div class="scr"><i class="island"></i><img src="img/c-1.jpg" loading="lazy" alt="A bonus lesson page: three Arabic words for camel, each for a different age or use"></div></div></div>
+      <div class="lift"><div class="phone modern" style="--top:#F5F3FB"><div class="scr"><i class="island"></i><img src="img/c-1.jpg" loading="lazy" alt="A bonus lesson page: three Arabic words for camel, each for a different age or use"></div></div></div>
     </div>
   </div>
 </section>
@@ -938,13 +945,21 @@ once(".family, .tiers, .srcw, .qs");
 // ── the phones: someone using the app, three screens, then again (owner 2026-11-28). Plays only while the phone is
 //    on screen, one at a time; nothing to press. With reduced motion the first screen stays still.
 (function () {
-  if (!("IntersectionObserver" in window)) { document.querySelectorAll("video[data-poster]").forEach((v) => { v.poster = v.dataset.poster; }); return; }
+  // owner 30 Nov (black flash on iPhone): each phone shows its still picture under the clip, and the clip only shows once
+  // its first frame is drawn (iPhone Safari paints a loading video black)
+  const still = (v) => v.previousElementSibling && v.previousElementSibling.classList.contains("still") ? v.previousElementSibling : null;
+  document.querySelectorAll(".phone video").forEach((v) => { const im = document.createElement("img"); im.className = "still"; im.alt = ""; im.decoding = "async";
+    const p = v.getAttribute("poster"); if (p) im.src = p; v.before(im);
+    const live = () => v.classList.add("live");
+    v.addEventListener("playing", () => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(live) : setTimeout(live, 80)));
+    v.addEventListener("timeupdate", () => { if (v.currentTime > 0.05) live(); }); });
+  if (!("IntersectionObserver" in window)) { document.querySelectorAll("video[data-poster]").forEach((v) => { v.poster = v.dataset.poster; const im = still(v); if (im) im.src = v.dataset.poster; }); return; }
   const vids = [...document.querySelectorAll(".phone video")], seen = new Map();
   const need = (v) => (v.closest(".hero") ? 0.25 : 0.5); // the opening phone is tall and starts low on short phones
   const btn = (v) => v.closest(".phone").querySelector(".playme");
   // B3 (owner 29 Nov): only the opening phone's still loads with the page; the others when they come near the screen
   const near = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const v = e.target;
-    if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } near.unobserve(v); }), { rootMargin: "900px 0px" });
+    if (v.dataset.poster) { v.poster = v.dataset.poster; const im = still(v); if (im) im.src = v.dataset.poster; delete v.dataset.poster; } near.unobserve(v); }), { rootMargin: "900px 0px" });
   vids.forEach((v) => { if (v.dataset.poster) near.observe(v); });
   // B10 + B6 (owner 29 Nov): with reduced motion or Data Saver nothing plays by itself; each phone shows its still and a
   // Play button, and plays only when asked (a tap on the playing phone pauses it again)
@@ -1028,21 +1043,42 @@ if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", setOn); setOn()
 // partway down it; the arrows hide at the first and last part and say where they lead
 (function () {
   const parts = [...document.querySelectorAll("[data-name]")], gos = [...document.querySelectorAll(".go")];
-  // where each part starts, measured from the place a jump lands (its scroll margin below the screen top)
-  const tops = () => parts.map((p) => p.getBoundingClientRect().top - (parseFloat(getComputedStyle(p).scrollMarginTop) || 0));
-  const target = (d) => { const t = tops();
-    if (d > 0) { if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) return -1; return t.findIndex((y) => y > 40); }
-    if (scrollY < 4) return -1; for (let i = t.length - 1; i >= 0; i--) if (t[i] < -40) return i; return -1; };
+  const bar = document.getElementById("fnav"), rows = [...document.querySelectorAll(".stores")], review = document.querySelector("[data-topbar]");
+  // owner 30 Nov: where each stop lands (a scroll position), so nothing of the part before shows. A part up to a screen
+  // tall starts at its own top edge (the colour parts are a screen tall, their words and phone centred in it); a taller
+  // part starts just above its first words. (The mock-up's review bar at the top counts as off screen.)
+  const stops = () => { const top0 = review ? review.offsetHeight : 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    return parts.map((p, i) => { const r = p.getBoundingClientRect(), y0 = r.top + scrollY - top0; let y;
+      if (i === 0 || r.height <= innerHeight - top0 + 60) y = y0; // the opening's stop is the page top
+      else { // the higher of its first words and its phone (Fable 30 Nov: on short wide windows the phone starts above the words)
+        const tops = [p.querySelector(".mark, .brand, .end-brand, h2, h1"), p.querySelector(".lift")].filter(Boolean).map((e) => e.getBoundingClientRect().top);
+        y = tops.length ? Math.max(y0, Math.min(...tops) + scrollY - top0 - 24) : y0; }
+      return Math.round(Math.min(max, Math.max(0, y))); }); };
+  const target = (d, s = stops()) => { const y = scrollY;
+    if (d > 0) return s.findIndex((v) => v > y + 8);
+    for (let i = s.length - 1; i >= 0; i--) if (s[i] < y - 8) return i; return -1; };
+  // a smooth scroll that the browser drops, cuts short or carries past (seen in Chrome) ends with a plain jump to the stop,
+  // unless the visitor has scrolled themselves since
+  let want = null, guard = 0, early = 0;
+  const finish = () => { clearTimeout(guard); clearTimeout(early); if (want !== null && Math.abs(scrollY - want) > 2) scrollTo(0, want); want = null; };
+  ["wheel", "touchstart", "keydown", "pointerdown", "mousedown"].forEach((t) => addEventListener(t, () => { want = null; }, { passive: true }));
+  if ("onscrollend" in window) addEventListener("scrollend", () => { if (want !== null) finish(); });
   gos.forEach((g) => g.addEventListener("click", () => { const k = target(Number(g.dataset.go)); if (k < 0) return;
-    parts[k].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }));
+    const y = stops()[k], from = scrollY; want = y; scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    clearTimeout(guard); clearTimeout(early);
+    early = setTimeout(() => { if (Math.abs(scrollY - from) < 2) finish(); }, 250); // never started
+    guard = setTimeout(finish, 1500); })); // browsers without scrollend
   let ticking = false;
-  const bar = document.getElementById("fnav"), rows = [...document.querySelectorAll(".stores")];
   const upd = () => { ticking = false;
-    const t = tops(); let cur = 0; t.forEach((y, i) => { if (y <= 41) cur = i; }); where.textContent = parts[cur].dataset.name;
+    // the name: the part you stopped at, else the part across the line 40% down the screen (owner 30 Nov: it lagged)
+    const s = stops(); let cur = s.findIndex((v) => Math.abs(v - scrollY) <= 10);
+    if (cur < 0) { const line = innerHeight * 0.4; cur = 0; parts.forEach((p, i) => { if (p.getBoundingClientRect().top <= line) cur = i; }); }
+    where.textContent = parts[cur].dataset.name;
     // the bar steps aside while it would cover a row of store buttons (second look 29 Nov: phones, after a jump to Get Aqal)
     const r = bar.getBoundingClientRect(); bar.classList.toggle("on-stores", rows.some((x) => { const q = x.getBoundingClientRect(); return q.bottom > r.top && q.top < r.bottom && q.right > r.left && q.left < r.right; }));
-    gos.forEach((g) => { const d = Number(g.dataset.go), k = target(d);
-      g.classList.toggle("off", k < 0); g.setAttribute("aria-label", k < 0 ? (d > 0 ? "Next part" : "Previous part") : (d > 0 ? "Next part: " : "Previous part: ") + parts[k].dataset.name); }); };
+    gos.forEach((g) => { const d = Number(g.dataset.go), k = target(d, s); // measured once per frame (review 30 Nov)
+      g.classList.toggle("off", k < 0 || (d > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4)); g.setAttribute("aria-label", k < 0 ? (d > 0 ? "Next part" : "Previous part") : (d > 0 ? "Next part: " : "Previous part: ") + parts[k].dataset.name); }); };
   const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); upd();
 })();
