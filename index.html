@@ -877,7 +877,12 @@ const watchShow = (rec) => {
 };
 let showTimer = 0;
 addEventListener("resize", () => { clearTimeout(showTimer); showTimer = setTimeout(() => shows.forEach(watchShow), 200); });
-setTimeout(() => document.querySelectorAll(".hero, .hero .settle").forEach((el) => el.classList.add("in")), 60); // first: nothing below can keep the opening hidden
+// first: nothing below can keep the opening hidden. Owner 30 Nov (first visit): the opening waits for its headline fonts,
+// at most 1.2 s, so the headline never shows in the phone's own font and then jumps when Aqal's font arrives
+{ let shown = false; const show = () => { if (shown) return; shown = true; document.querySelectorAll(".hero, .hero .settle").forEach((el) => el.classList.add("in")); };
+  setTimeout(show, 1200);
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('800 1em "Bricolage"'), document.fonts.load('700 1em "Figtree"')]).then(() => setTimeout(show, 30), show);
+  else setTimeout(show, 60); }
 once(".settle, .hero, #twice");
 once(".phone");
 once(".family, .tiers, .srcw, .qs");
