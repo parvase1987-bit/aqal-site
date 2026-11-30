@@ -401,8 +401,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
     .js .scene:not(.hero) .phone, .js .scene:not(.hero) .phone.in { opacity: 1; transition: none;
       animation: rise linear both; animation-timeline: --scene; animation-range: entry 0% entry 100%; }
     @keyframes rise {
-      from { transform: translateY(180px) scale(.86) rotate(var(--rot0)); opacity: .4; }
-      40% { opacity: 1; }
+      from { transform: translateY(180px) scale(.86) rotate(var(--rot0)); opacity: 1; } /* owner 30 Nov: no fade tied to scrolling: it stayed washed out when you stopped part way */
       to { transform: rotate(var(--rot)); opacity: 1; }
     }
     /* leaving: the phone drifts up a little faster than its scene */
@@ -488,7 +487,7 @@ footer nav a { font-weight: 700; padding: 6px 0; }
   .fnav .where { font-size: 14px; }
   @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
     .js .scene:not(.hero) .phone, .js .scene:not(.hero) .phone.in { animation: rise-m linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
-    @keyframes rise-m { from { transform: translateY(56px) scale(.9) rotate(calc(var(--rot0) * .78)); opacity: .5; } to { transform: rotate(var(--rot)); opacity: 1; } }
+    @keyframes rise-m { from { transform: translateY(56px) scale(.9) rotate(calc(var(--rot0) * .78)); opacity: 1; } to { transform: rotate(var(--rot)); opacity: 1; } }
     .scene .lift { animation: none; }
     .scene .star { animation: turn-m linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
     @keyframes turn-m { from { transform: translateY(30px) rotate(-4deg); } to { transform: translateY(-30px) rotate(6deg); } }
