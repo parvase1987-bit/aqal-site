@@ -274,7 +274,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-bo
 /* the ending (owner 2026-11-28): one last green band with the buttons */
 .closing { background: #0B7F62; color: #FFFFFF; padding-block: clamp(72px, 9vw, 112px); text-align: center; }
 .closing h2 { font-size: clamp(34px, 4.6vw, 58px); line-height: 1.08; }
-.closing h2 .end-sub { display: block; margin-top: 10px; font-size: 0.52em; font-weight: 600; line-height: 1.25; letter-spacing: 0; opacity: 0.9; }
+.closing h2 .end-top, .closing h2 .end-gold { display: block; } .closing h2 .end-gold { color: #FFC766; font-size: 1.25em; line-height: 1; letter-spacing: -0.03em; } /* owner 1 Dec: like the opening */
+.closing h2 .end-sub { display: block; margin-top: 14px; font: 700 clamp(20px, 2.2vw, 28px)/1.25 var(--body); letter-spacing: 0; } /* the opening's small-line font (impeccable check 1 Dec): full white, 4.97:1 */
 .closing .stores { justify-content: center; margin-top: 28px; }
 .closing .free-line { margin-top: 18px; }
 .closing .web-link { color: #FFFFFF; }
@@ -521,6 +522,8 @@ footer nav a { font-weight: 700; padding: 6px 0; }
 .go { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 0; background: transparent; color: var(--fg); cursor: pointer; flex: none; }
 .go svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .go.off { visibility: hidden; }
+/* owner 1 Dec: at the end the down arrow becomes a quiet home icon that goes back to the top */
+.go .i-home { display: none; } .go.home .i-next { display: none; } .go.home .i-home { display: block; width: 20px; height: 20px; stroke-width: 2; opacity: .85; }
 .go { display: none; } .js .go { display: inline-grid; }
 .fnav { gap: 6px; }
 /* B8: the floating button is a full 44 px tall */
@@ -604,10 +607,10 @@ footer nav a { padding: 10px 0; }
 <body>
 <nav class="fnav" id="fnav" aria-label="Page">
   <span class="ros-wrap" id="ros"><svg class="rosette" id="rosette" viewBox="-20 -20 40 40" aria-hidden="true"></svg><i class="glow"></i></span>
-  <button type="button" class="go" data-go="-1" aria-label="Previous part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
   <span class="where" id="where">Learn</span>
-  <button type="button" class="go" data-go="1" aria-label="Next part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <a class="btn" href="#get">Get Aqal</a>
+  <button type="button" class="go" data-go="-1" aria-label="Previous part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button type="button" class="go" data-go="1" aria-label="Next part"><svg class="i-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><svg class="i-home" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11 12 4.5 19.5 11M6.8 9.2V19h10.4V9.2M10 19v-5h4v5"/></svg></button>
 </nav>
 
 <main>
@@ -831,7 +834,7 @@ footer nav a { padding: 10px 0; }
 <section class="closing" id="end" data-name="Get Aqal">
   <div class="wrap settle">
     <p class="end-brand"><img class="end-icon" src="img/icon.png" alt="" width="104" height="104">Aqal</p>
-    <h2>5-minute Arabic grammar lessons <span class="end-sub">for understanding the Quran</span></h2>
+    <h2><span class="end-top">5-minute</span> <span class="end-gold">Arabic grammar</span> <span class="end-sub">for understanding the Quran</span></h2>
     <div class="stores">
         <a class="badge-link" href="https://play.google.com/store/apps/details?id=academy.aqal.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhome%26utm_campaign%3Dend"><img src="img/badge-google-play.png" alt="Get it on Google Play" width="564" height="168"></a>
         <a class="badge-link" href="https://apps.apple.com/app/apple-store/id6825812428?pt=129655652&amp;ct=site-home-end&amp;mt=8"><img src="img/badge-app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
@@ -1082,8 +1085,8 @@ if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", setOn); setOn()
   const finish = () => { clearTimeout(guard); clearTimeout(early); if (want !== null && Math.abs(scrollY - want) > 2) scrollTo(0, want); want = null; };
   ["wheel", "touchstart", "keydown", "pointerdown", "mousedown"].forEach((t) => addEventListener(t, () => { want = null; }, { passive: true }));
   if ("onscrollend" in window) addEventListener("scrollend", () => { if (want !== null) finish(); });
-  gos.forEach((g) => g.addEventListener("click", () => { const k = target(Number(g.dataset.go)); if (k < 0) return;
-    const y = stops()[k], from = scrollY; want = y; scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+  gos.forEach((g) => g.addEventListener("click", () => { const home = g.classList.contains("home"), k = home ? 0 : target(Number(g.dataset.go)); if (k < 0) return;
+    const y = home ? 0 : stops()[k], from = scrollY; want = y; scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
     clearTimeout(guard); clearTimeout(early);
     early = setTimeout(() => { if (Math.abs(scrollY - from) < 2) finish(); }, 250); // never started
     guard = setTimeout(finish, 1500); })); // browsers without scrollend
@@ -1096,7 +1099,9 @@ if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", setOn); setOn()
     // the bar steps aside while it would cover a row of store buttons (second look 29 Nov: phones, after a jump to Get Aqal)
     const r = bar.getBoundingClientRect(); bar.classList.toggle("on-stores", rows.some((x) => { const q = x.getBoundingClientRect(); return q.bottom > r.top && q.top < r.bottom && q.right > r.left && q.left < r.right; }));
     gos.forEach((g) => { const d = Number(g.dataset.go), k = target(d, s); // measured once per frame (review 30 Nov)
-      g.classList.toggle("off", k < 0 || (d > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4)); g.setAttribute("aria-label", k < 0 ? (d > 0 ? "Next part" : "Previous part") : (d > 0 ? "Next part: " : "Previous part: ") + parts[k].dataset.name); }); };
+      const end = d > 0 && (k < 0 || innerHeight + scrollY >= document.documentElement.scrollHeight - 4);
+      g.classList.toggle("home", end); g.classList.toggle("off", !end && k < 0);
+      g.setAttribute("aria-label", end ? "Back to the top" : k < 0 ? "Previous part" : (d > 0 ? "Next part: " : "Previous part: ") + parts[k].dataset.name); }); };
   const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); upd();
 })();
